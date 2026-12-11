@@ -4,8 +4,9 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=06:00:00
+set -a; source "${SLURM_SUBMIT_DIR:-.}/config.sh"; set +a   # paths; run from the repository root
 # Test whether ignoring soft-clipped bases (--isc) in EAGLE-RC causes read misassignment.
-# Usage (from ~/scratch/BMC_simulations):
+# Usage (from $SIM_DIR):
 #   sbatch eval/isc_test/isc_test.sh <label> <R1.fastq.gz> <R2.fastq.gz> <H reference fasta> <L reference fasta>
 # Arms, on the same random subsample of read pairs:
 #   current     bwa-mem2 default (local)          eagle-rc --isc
@@ -19,7 +20,7 @@
 set -eo pipefail
 
 label=$1; r1=$2; r2=$3; refH=$4; refL=$5
-BASE=~/scratch/BMC_simulations
+BASE=$SIM_DIR
 N=1000000          # read pairs to sample
 SEED=42
 THREADS=$SLURM_CPUS_PER_TASK

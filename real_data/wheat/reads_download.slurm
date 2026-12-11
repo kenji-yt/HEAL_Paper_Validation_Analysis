@@ -6,6 +6,7 @@
 #SBATCH --time=08:00:00
 #SBATCH --error=./log/%x_%A_%a.err.log
 #SBATCH --output=./log/%x_%A_%a.out.log
+set -a; source "${SLURM_SUBMIT_DIR:-.}/config.sh"; set +a   # paths; run from the repository root
 
 mkdir -p log
 conda activate sra-tools
@@ -13,7 +14,7 @@ conda activate sra-tools
 accs=(SRR11210511 SRR11210477 SRR11210476)
 acc=${accs[$SLURM_ARRAY_TASK_ID]}
 
-outdir=~/scratch/BMC_re_analysis/wheat/data/reads
+outdir=$WHEAT_DIR/data/reads
 mkdir -p "$outdir"
 
 prefetch --max-size 100G "$acc" -O "$outdir"

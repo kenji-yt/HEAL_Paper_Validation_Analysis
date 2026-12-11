@@ -1,0 +1,4 @@
+output/
+*.log
+.Rhistory
+__pycache__/

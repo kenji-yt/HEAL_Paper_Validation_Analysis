@@ -6,12 +6,13 @@
 #SBATCH --time=08:00:00
 #SBATCH --error=./log/%x_%A_%a.err.log
 #SBATCH --output=./log/%x_%A_%a.out.log
+set -a; source "${SLURM_SUBMIT_DIR:-.}/config.sh"; set +a   # paths; run from the repository root
 
 mkdir -p log
 conda activate sra-tools
 
 acc=$(sed -n "${SLURM_ARRAY_TASK_ID}p" accessions.txt)
-outdir=~/scratch/BMC_re_analysis/akam/rs7/data/reads
+outdir=$AKAM_DIR/rs7/data/reads
 mkdir -p "$outdir"
 
 prefetch --max-size 100G "$acc" -O "$outdir"

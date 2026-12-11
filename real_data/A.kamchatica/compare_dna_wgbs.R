@@ -1,7 +1,9 @@
 # Standard DNA against bisulfite (WGBS) data of the same A. kamchatica samples: where do HEAL's calls differ,
 # what characterises those regions, and does GC correction reduce the differences?
 #
-# Run in R with healr 1.1.0. Paths, sample matching and settings are in the CONFIG block.
+# Run from the repository root with healr 1.1.0, after loading the paths:
+#   set -a; source config.sh; set +a; Rscript real_data/A.kamchatica/compare_dna_wgbs.R
+# Inputs are the chromosome-level HEAL runs in AKAM_DIR; sample matching and settings are in the CONFIG block.
 # Checks, in order:
 #   1. sample matching between the two data types and coverage of every sample
 #   2. anchor-level agreement (one call per anchor), standard DNA as reference: agreement on all anchors, on 2:2 anchors
@@ -21,17 +23,18 @@
 suppressPackageStartupMessages({ library(healr); library(data.table) })
 
 # ============================== CONFIG ==============================
-BASE <- "/srv/kenlab/kenji/BMC_REVISION_WORK/revision_2/wgbs_vs_dna_vs_rna"
-DNA_LIST  <- file.path(BASE, "data/dna_list")
-WGBS_LIST <- file.path(BASE, "data/wgbs_list")
-GENESPACE <- file.path(BASE, "data/genespace")
-OUT_DIR   <- file.path(BASE, "results_dna_vs_wgbs")
+need <- function(k) { v <- Sys.getenv(k); if (v == "") stop(k, " is not set: run 'set -a; source config.sh; set +a' first"); v }
+AKAM      <- need("AKAM_DIR")
+DNA_LIST  <- file.path(AKAM, "rs7/HEAL_dna/results/healr/healr_list")
+WGBS_LIST <- file.path(AKAM, "rs7/HEAL_wgbs/results_run_1/healr/healr_list")
+GENESPACE <- file.path(AKAM, "rs7/HEAL_dna/results/genespace/run_dir")
+OUT_DIR   <- file.path(need("OUT_DIR"), "A.kamchatica/dna_vs_wgbs")
 THREADS   <- 10
 READ_LEN  <- c(DNA = 150, WGBS = 150)   # read length of each data type (after trimming, if trimmed)
 PAIRED    <- c(DNA = TRUE, WGBS = TRUE)  # paired-end: a count is a read pair
 # Matching samples: a table with columns dna and wgbs. NULL = samples with the same name in both lists.
 SAMPLE_MAP <- NULL
-# e.g. SAMPLE_MAP <- data.table(dna = c("HM_1_DNA", "HM_2_DNA"), wgbs = c("HM_RS2B_G1_1", "HM_RS2B_G1_2"))
+# e.g. SAMPLE_MAP <- data.table(dna = c("HM_1_DNA", "HM_2_DNA"), wgbs = c("HM_RS7_G1_1", "HM_RS7_G1_2"))
 B_BOOT <- 1000; BLOCK <- 1e6               # block bootstrap: resamples, block size (bp)
 # ====================================================================
 
