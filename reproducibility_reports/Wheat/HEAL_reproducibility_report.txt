@@ -4,7 +4,7 @@
 
 
 Reproducibility report for HEAL.
-Run date & time: 2025-12-21 17:06:31
+Run date & time: 2026-11-20 07:33:36
 
 
 ********************
@@ -12,7 +12,7 @@ Run date & time: 2025-12-21 17:06:31
 ********************
 
 
-Number of allocated cores: 30
+Number of allocated cores: 64
 Input directory: ../DNA
 Bin size: 300000
 Filtering parameters: Default
@@ -25,7 +25,7 @@ Soft clipping: False
 
 
 Operating System: Ubuntu
-Version: 24.04.3 LTS (Noble Numbat)
+Version: 24.04.5 LTS (Noble Numbat)
 
 
 **************
@@ -41,24 +41,13 @@ sample_I
 -	d41d8cd98f00b204e9800998ecf8427e
 sample_J
 -	d41d8cd98f00b204e9800998ecf8427e
-progenitors
+subgenomes
 A_subgenome
-../DNA/progenitors/A_subgenome/A_subgenome_autosomes.fasta	9dfa849a78ba74c6ee571ccdb150a8b6
-../DNA/progenitors/A_subgenome/A_subgenome_autosomes.fasta.fai	a79cde979ef00e8dc46eb3a58f0e08bc
-../DNA/progenitors/A_subgenome/chromosome_annotation.gff	d803c02bc039b571077800d9a9961848
+../DNA/subgenomes/A_subgenome/Tu_filtered.fna.index	c162407f076cbce46c5d487e4716941a
+../DNA/subgenomes/A_subgenome/Tu_filtered.fna.fai	6adfa1568c313aa0c7a7db379bedf013
 D_subgenome
-../DNA/progenitors/D_subgenome/D_subgenome_autosomes.fasta	9bd459f55d465c289f9e6276af238202
-../DNA/progenitors/D_subgenome/D_subgenome_autosomes.fasta.fai	a12583d0cf568c1e723a53b04674294b
-../DNA/progenitors/D_subgenome/chromosome_annotation.gff	353bbfe6f5f98a5c0cbf3ad38fa8b8c8
-Linux md5sum checksums for the input files
-A_subgenome
-../DNA/progenitors/A_subgenome/A_subgenome_autosomes.fasta	9dfa849a78ba74c6ee571ccdb150a8b6
-../DNA/progenitors/A_subgenome/A_subgenome_autosomes.fasta.fai	a79cde979ef00e8dc46eb3a58f0e08bc
-../DNA/progenitors/A_subgenome/chromosome_annotation.gff	d803c02bc039b571077800d9a9961848
-D_subgenome
-../DNA/progenitors/D_subgenome/D_subgenome_autosomes.fasta	9bd459f55d465c289f9e6276af238202
-../DNA/progenitors/D_subgenome/D_subgenome_autosomes.fasta.fai	a12583d0cf568c1e723a53b04674294b
-../DNA/progenitors/D_subgenome/chromosome_annotation.gff	353bbfe6f5f98a5c0cbf3ad38fa8b8c8
+../DNA/subgenomes/D_subgenome/Aet_filtered.fna.index	0988c1f1e07033c725692ad7544cfbf3
+../DNA/subgenomes/D_subgenome/Aet_filtered.fna.fai	dc7ae30c84f0e65d2535277144718027
 
 
 *********
@@ -66,67 +55,97 @@ D_subgenome
 *********
 
 
-HEAL=1.0.1
-healr=1.0.0
-Tools used to define bins, count GC content and mappability:
-  - bedtools=2.31.1
-  - samtools=1.21
-  - genmap=1.3.0
-  - seqkit=2.10.0
-Tools used for healr:
-  - git
-  - r-base
-  - r-devtools
+HEAL=1.1.1
+- healr=1.1.0 (GitHub kenji-yt/healr@v1.1.0)
+- conda environments:
+  defining bins, counting GC content and computing mappability:
+    - bedtools=2.31.1
+    - samtools=1.25
+    - genmap=1.3.0
+    - seqkit=2.14.0
+  counting reads in bins, inferring copy numbers and aligning subgenomes (healr):
+    - git=2.56.0
+    - r-base=4.5.3
+    - r-remotes=2.5.0
+    - bioconductor-iranges=2.46.0
+    - bioconductor-genomicranges=1.64.0
+    - bioconductor-dnacopy=1.86.0
+    - bioconductor-rsubread=2.24.0
+    - r-data.table=1.18.6.1
+    - r-foreach=1.5.2
+    - r-doparallel=1.0.17
+    - r-withr=3.0.3
+    - r-ggplot2=4.0.3
+    - r-mass=7.3_66
+    - r-viridis=0.6.5
+    - r-patchwork=1.3.2
+    - r-svglite=2.2.2
+    - r-scales=1.4.0
 
-snake-EAGLE-RC=1.0.1
-eagle-rc=1.1.3
-General analysis tools used in their snakemake wrappers:
-snakemake wrappers release=3.3.3
-  - MulitQC=1.19
-snakemake wrappers release=4.7.2
-  - star=2.7.11b
-snakemake wrappers release=6.2.0
-  - fastp=0.24.1
-Tool used for sorting bams:
-  - samtools=1.21 
-Tool used for quality assessment of classified bam files:
-  - qualimap=2.2.2
-Tools used to install eagle:
-  - git 
-  - make=4.2.1 
-  - zlib=1.2.13
-  - xz=5.2.4
-  - gcc=15.2.0-16
-  - binutils=2.45
-Tools used for hexaploid read classification:
-  - python=3.9
-  - scipy=1.11.3
-  - numpy=1.26.0
+snake-EAGLE-RC=1.1.0
+eagle-rc=v1.1.3 (built with htslib=1.25)
+Tools used through snakemake wrappers (release v9.19.4):
+  bwa-mem2/index:
+    - bwa-mem2=2.3
+  bwa-mem2/mem:
+    - bwa-mem2=2.3
+    - samtools=1.24
+    - picard-slim=3.5.0
+    - snakemake-wrapper-utils=0.10.0
+  fastp:
+    - fastp=1.4.0
+  multiqc:
+    - multiqc=1.35
+    - snakemake-wrapper-utils=0.10.0
+Tools in the workflow's conda environments:
+  building EAGLE-RC and htslib:
+    - gcc=16.2.0
+    - binutils=2.46.1
+    - xz=5.8.3
+    - zlib=1.3.2
+    - git=2.56.0
+    - make=4.4.1
+  quality reports of the classified reads:
+    - qualimap=2.3
+  reads classification with three subgenomes (EAGLE-RC):
+    - python=3.14.10
+    - numpy=2.5.4
+    - scipy=1.18.1
+  writing the reproducibility report:
+    - git=2.56.0
+    - curl=8.23.0
+  restoring chromosome names and sorting classified reads:
+    - samtools=1.25
 
-snake-GENESPACE=1.0.1
-- GENESPACE=1.2.3
-- MCScanX=No version, last modified on 2025-12-10 13:12:09.676197170
-  - agat=1.4.0
-  - binutils
-  - bioconductor-biostrings=2.70
-  - bioconductor-rtracklayer=1.62
-  - fastx_toolkit=0.0.14
-  - git
-  - gxx=12.2.0-19)=12.2
-  - make=4.2.1
-  - openjdk=17
-  - orthofinder=2.5.5
-  - perl=5.32.1
-  - r-base=4.3
-  - r-data.table=1.15
-  - r-dbscan=1.1
-  - r-devtools=2.4.5
-  - r-generics=0.1.3
-  - r-ggplot2=3.5.1
-  - r-igraph=2.0.3
-  - r-mass=7.3.60.0.1
-  - r-r.utils=2.12
-  - sed=4.7
+snake-GENESPACE=1.1.1
+- GENESPACE=1.3.1 (GitHub jtlovell/GENESPACE@7561036be821e333c1dfb52461ccec7222e95582)
+- MCScanX=commit 0956cb8f900c152e2be8ba3196829e50ab454b94 (GitHub wyp1125/MCScanX)
+- conda environment (parsing annotations (AGAT), building MCScanX and running GENESPACE with OrthoFinder):
+    - gxx=14.4.0
+    - openjdk=25.0.2
+    - binutils=2.46.1
+    - git=2.56.0
+    - r-base=4.4.3
+    - perl=5.32.1
+    - python=3.14.10
+    - numpy=2.3.5
+    - orthofinder=2.5.5
+    - diamond=2.2.8
+    - agat=1.6.1
+    - fastx_toolkit=0.0.14
+    - gawk=5.4.1
+    - r-remotes=2.5.0
+    - bioconductor-biostrings=2.74.0
+    - bioconductor-rtracklayer=1.66.0
+    - make=4.4.1
+    - r-mass=7.3_66
+    - r-ggplot2=4.0.3
+    - r-r.utils=2.13.0
+    - r-generics=0.1.4
+    - r-igraph=2.3.4
+    - r-dbscan=1.2.6
+    - r-data.table=1.18.6.1
+    - sed=4.10
 
 
 
@@ -136,109 +155,146 @@ snake-GENESPACE=1.0.1
 
 
 Linux md5sum checksums for the output files
-results/healr/stats/sample_I/A_subgenome/NC_053028.1/count.csv	2ac317484a59e35740420d5a21c1a904
-results/healr/stats/sample_I/A_subgenome/NC_053028.1/rle.csv	1663a0c28c989c20cdce12acab43b2e6
-results/healr/stats/sample_I/A_subgenome/NC_053022.1/count.csv	2097f8891e5f87eb9932c41e7df2a1d1
-results/healr/stats/sample_I/A_subgenome/NC_053022.1/rle.csv	982908295874c45420136670c4a0115f
-results/healr/stats/sample_I/A_subgenome/NC_053024.1/count.csv	456c5e959563794802b6a9be93c5117b
-results/healr/stats/sample_I/A_subgenome/NC_053024.1/rle.csv	201b249ad115d4c29279dbbd88e12493
-results/healr/stats/sample_I/A_subgenome/NC_053026.1/count.csv	d1f8c0743e72023c99b0cad1746d2a62
-results/healr/stats/sample_I/A_subgenome/NC_053026.1/rle.csv	e450429664772f2ee9435ad8d8e7fb7f
-results/healr/stats/sample_I/A_subgenome/NC_053027.1/count.csv	fece8a3144e03c51027112287a223b2b
-results/healr/stats/sample_I/A_subgenome/NC_053027.1/rle.csv	6d55ab4b0ad9947d074107f9092912ff
-results/healr/stats/sample_I/A_subgenome/NC_053023.1/count.csv	8fd9b24b55acbbe16b7189568fdac5f0
-results/healr/stats/sample_I/A_subgenome/NC_053023.1/rle.csv	52aa583327bc80ccbda9970481fcae52
-results/healr/stats/sample_I/A_subgenome/total_A_subgenome.csv	621af51e06daf2b387c9ce18b85d47ff
-results/healr/stats/sample_I/A_subgenome/NC_053025.1/count.csv	6fcdd9f6662716cd54b20f1fcb3b111d
-results/healr/stats/sample_I/A_subgenome/NC_053025.1/rle.csv	f049bd7dac36e3195f999c887bbbba9d
-results/healr/stats/sample_I/D_subgenome/NC_053035.3/count.csv	764b0657a7af9cdd8771e831b7b39cef
-results/healr/stats/sample_I/D_subgenome/NC_053035.3/rle.csv	746fcf0d7f06d605e1a38be3636309f0
-results/healr/stats/sample_I/D_subgenome/NC_053036.3/count.csv	c2c94d6e0c7b08648014cb29a6f377c0
-results/healr/stats/sample_I/D_subgenome/NC_053036.3/rle.csv	6dd936805776c55dde461c771245e79c
-results/healr/stats/sample_I/D_subgenome/NC_053038.3/count.csv	edb3f2cf1a67d2e2427a4eacadc77baf
-results/healr/stats/sample_I/D_subgenome/NC_053038.3/rle.csv	f0c5b193f19f2d7088981037a1ff35dc
-results/healr/stats/sample_I/D_subgenome/NC_053041.3/count.csv	e9f57e614ab3b5fc677c5caef4d8ea23
-results/healr/stats/sample_I/D_subgenome/NC_053041.3/rle.csv	6c97e577e0f4b7e3b1295429099b1549
-results/healr/stats/sample_I/D_subgenome/NC_053040.3/count.csv	0f092e12a357a3120797708f346e2899
-results/healr/stats/sample_I/D_subgenome/NC_053040.3/rle.csv	fbb96ee270482755365b79d2c307d576
-results/healr/stats/sample_I/D_subgenome/NC_053037.3/count.csv	6c33120acfa04b5cfc9aebc0068d67f4
-results/healr/stats/sample_I/D_subgenome/NC_053037.3/rle.csv	5f6f800cb483cdde2e0928dd38653d6c
-results/healr/stats/sample_I/D_subgenome/NC_053039.3/count.csv	61810bcf5192dbc9f85674963b7bd0d4
-results/healr/stats/sample_I/D_subgenome/NC_053039.3/rle.csv	2d0adcc72d4e3e464614d8120548ad84
-results/healr/stats/sample_I/D_subgenome/total_D_subgenome.csv	440f3f2a7d41c06cf980815b5d9da7af
-results/healr/stats/.snakemake_timestamp	d41d8cd98f00b204e9800998ecf8427e
-results/healr/stats/sample_H/A_subgenome/NC_053028.1/count.csv	a9e9e204ce68291f223be9efb8d944cd
-results/healr/stats/sample_H/A_subgenome/NC_053028.1/rle.csv	ea4bf040acd42a66ddb4caefb5944ad4
-results/healr/stats/sample_H/A_subgenome/NC_053022.1/count.csv	982390e7a020a1eeea97c6f5ca35fa5c
-results/healr/stats/sample_H/A_subgenome/NC_053022.1/rle.csv	5aeb18c315e61dd98982974b8fd8551a
-results/healr/stats/sample_H/A_subgenome/NC_053024.1/count.csv	61e64033c8c83f64a1155c28eeb8806d
-results/healr/stats/sample_H/A_subgenome/NC_053024.1/rle.csv	fe5bf5bed75ea20b617aa42ec7cfa097
-results/healr/stats/sample_H/A_subgenome/NC_053026.1/count.csv	9c5c4b05f14332dde43692f1b86ee6f5
-results/healr/stats/sample_H/A_subgenome/NC_053026.1/rle.csv	cff238631e9d070a398e1536fcceb9ed
-results/healr/stats/sample_H/A_subgenome/NC_053027.1/count.csv	d4a648b7001c7856d08eda1be6e27a56
-results/healr/stats/sample_H/A_subgenome/NC_053027.1/rle.csv	a9f7050d8d5403997ade8434d4b54c81
-results/healr/stats/sample_H/A_subgenome/NC_053023.1/count.csv	bbd3f5dc3c1cb7af8106d03865c25fc1
-results/healr/stats/sample_H/A_subgenome/NC_053023.1/rle.csv	7435eda4e7842996099a96be2d439bb7
-results/healr/stats/sample_H/A_subgenome/total_A_subgenome.csv	e8a3ad6f8ea04107e2ed988f69fd1c71
-results/healr/stats/sample_H/A_subgenome/NC_053025.1/count.csv	6fcdd9f6662716cd54b20f1fcb3b111d
-results/healr/stats/sample_H/A_subgenome/NC_053025.1/rle.csv	f049bd7dac36e3195f999c887bbbba9d
-results/healr/stats/sample_H/D_subgenome/NC_053035.3/count.csv	764b0657a7af9cdd8771e831b7b39cef
-results/healr/stats/sample_H/D_subgenome/NC_053035.3/rle.csv	746fcf0d7f06d605e1a38be3636309f0
-results/healr/stats/sample_H/D_subgenome/NC_053036.3/count.csv	a688ca2a9a18db6dae21112e6f0a1464
-results/healr/stats/sample_H/D_subgenome/NC_053036.3/rle.csv	0d85827311f53d08243d2a076be6d6c1
-results/healr/stats/sample_H/D_subgenome/NC_053038.3/count.csv	58d089e4761a4cad3f7910783bf96614
-results/healr/stats/sample_H/D_subgenome/NC_053038.3/rle.csv	6b78f95d5493f562512f1190e753a847
-results/healr/stats/sample_H/D_subgenome/NC_053041.3/count.csv	ab855ee30aab8699da9f9c121cb28ce4
-results/healr/stats/sample_H/D_subgenome/NC_053041.3/rle.csv	7cd060f0a379b94f4e386bd4327e1456
-results/healr/stats/sample_H/D_subgenome/NC_053040.3/count.csv	f0e1f3fd10a710c871ecdaae4aa58318
-results/healr/stats/sample_H/D_subgenome/NC_053040.3/rle.csv	4628a66a32a4bcce0ea4549ca64ee188
-results/healr/stats/sample_H/D_subgenome/NC_053037.3/count.csv	d73f7dcb6388a8bcd4a62ba2d9902977
-results/healr/stats/sample_H/D_subgenome/NC_053037.3/rle.csv	5e34874dd06ba9836938a1a17f76213b
-results/healr/stats/sample_H/D_subgenome/NC_053039.3/count.csv	ae1802c4ba6c57c385dafcf8fa6b3740
-results/healr/stats/sample_H/D_subgenome/NC_053039.3/rle.csv	07b4e630553b708c89a821b0adb60687
-results/healr/stats/sample_H/D_subgenome/total_D_subgenome.csv	1b9b6d8044110a9d9907aa5f95a59e0c
-results/healr/stats/sample_J/A_subgenome/NC_053028.1/count.csv	478a38b1ae0d3486ae7107588609641a
-results/healr/stats/sample_J/A_subgenome/NC_053028.1/rle.csv	7115ac366a6b043c1c0d874c8d07e310
-results/healr/stats/sample_J/A_subgenome/NC_053022.1/count.csv	91e84f0b4201e5f2b1fe4069229268cf
-results/healr/stats/sample_J/A_subgenome/NC_053022.1/rle.csv	b758dc38a010bc924d9d95c4da7be534
-results/healr/stats/sample_J/A_subgenome/NC_053024.1/count.csv	391d318b2a87a8b98bbb0ea6efcc49f1
-results/healr/stats/sample_J/A_subgenome/NC_053024.1/rle.csv	f4eee04393ae4c83ea74323d127c26fd
-results/healr/stats/sample_J/A_subgenome/NC_053026.1/count.csv	4aa146b948ffca6dbbbe47a43085aa39
-results/healr/stats/sample_J/A_subgenome/NC_053026.1/rle.csv	8efd5ddcc4250e20ef8be4c835ea72a5
-results/healr/stats/sample_J/A_subgenome/NC_053027.1/count.csv	fece8a3144e03c51027112287a223b2b
-results/healr/stats/sample_J/A_subgenome/NC_053027.1/rle.csv	6d55ab4b0ad9947d074107f9092912ff
-results/healr/stats/sample_J/A_subgenome/NC_053023.1/count.csv	e51433947f006889705c8c0bf8601389
-results/healr/stats/sample_J/A_subgenome/NC_053023.1/rle.csv	f203e0fb223a3b850a3e84a18f2845bd
-results/healr/stats/sample_J/A_subgenome/total_A_subgenome.csv	5880431951e208ff33cfd510dfc1314d
-results/healr/stats/sample_J/A_subgenome/NC_053025.1/count.csv	cda4b9058c3269bcead885771f208d59
-results/healr/stats/sample_J/A_subgenome/NC_053025.1/rle.csv	dc726fe11d19c4ea67264c48068274b6
-results/healr/stats/sample_J/D_subgenome/NC_053035.3/count.csv	68e43c3921d473cfca5e6e9242819677
-results/healr/stats/sample_J/D_subgenome/NC_053035.3/rle.csv	cc588eef2d8f5a140ce5fc4094284d42
-results/healr/stats/sample_J/D_subgenome/NC_053036.3/count.csv	30a6086504b55e6f0e593efdbbd5bbc9
-results/healr/stats/sample_J/D_subgenome/NC_053036.3/rle.csv	2baee33ca1a54939e9c6ecf574d63742
-results/healr/stats/sample_J/D_subgenome/NC_053038.3/count.csv	58d089e4761a4cad3f7910783bf96614
-results/healr/stats/sample_J/D_subgenome/NC_053038.3/rle.csv	6b78f95d5493f562512f1190e753a847
-results/healr/stats/sample_J/D_subgenome/NC_053041.3/count.csv	d68c65179adca157df118079c737071b
-results/healr/stats/sample_J/D_subgenome/NC_053041.3/rle.csv	ead4e3e603b2316dde3dcdda68cd9d1b
-results/healr/stats/sample_J/D_subgenome/NC_053040.3/count.csv	0f092e12a357a3120797708f346e2899
-results/healr/stats/sample_J/D_subgenome/NC_053040.3/rle.csv	fbb96ee270482755365b79d2c307d576
-results/healr/stats/sample_J/D_subgenome/NC_053037.3/count.csv	7da5f3fb416b4ac3f36b2f7e99189ad0
-results/healr/stats/sample_J/D_subgenome/NC_053037.3/rle.csv	5cc770d68c74137dd7fc020a138010c9
-results/healr/stats/sample_J/D_subgenome/NC_053039.3/count.csv	45ca7d98db338eaf8fd029546a081818
-results/healr/stats/sample_J/D_subgenome/NC_053039.3/rle.csv	9888fb37753e8e163cea2a90fbbbe2f0
-results/healr/stats/sample_J/D_subgenome/total_D_subgenome.csv	530d8d281f2ed0ea051b156d46e55dfc
+results/healr/stats/sample_I/A_subgenome/chromosome5/count.csv	d1f8c0743e72023c99b0cad1746d2a62
+results/healr/stats/sample_I/A_subgenome/chromosome5/rle.csv	e450429664772f2ee9435ad8d8e7fb7f
+results/healr/stats/sample_I/A_subgenome/chromosome6/count.csv	fece8a3144e03c51027112287a223b2b
+results/healr/stats/sample_I/A_subgenome/chromosome6/rle.csv	6d55ab4b0ad9947d074107f9092912ff
+results/healr/stats/sample_I/A_subgenome/chromosome2/count.csv	5a72bf74592464f79f7913ee1485615a
+results/healr/stats/sample_I/A_subgenome/chromosome2/rle.csv	fc16a4456f5f860d741898e0c55e76b4
+results/healr/stats/sample_I/A_subgenome/chromosome7/count.csv	6928db4830c3930f5e502af51d4129c3
+results/healr/stats/sample_I/A_subgenome/chromosome7/rle.csv	7835efcc2de8c13b7d130e1ed2f85e36
+results/healr/stats/sample_I/A_subgenome/chromosome4/count.csv	6fcdd9f6662716cd54b20f1fcb3b111d
+results/healr/stats/sample_I/A_subgenome/chromosome4/rle.csv	f049bd7dac36e3195f999c887bbbba9d
+results/healr/stats/sample_I/A_subgenome/chromosome3/count.csv	ea6038f4b2db9914031f112e255d1b5f
+results/healr/stats/sample_I/A_subgenome/chromosome3/rle.csv	e4bcb1d1cc8ac71378ce9a51b2a05455
+results/healr/stats/sample_I/A_subgenome/chromosome1/count.csv	f608fedf85044e3f8e113cec629f866f
+results/healr/stats/sample_I/A_subgenome/chromosome1/rle.csv	847d7ead3df0181eaf2b9bc5df4a742e
+results/healr/stats/sample_I/A_subgenome/total_A_subgenome.csv	8473541ccd6e7eec353971f1f97badc0
+results/healr/stats/sample_I/D_subgenome/chromosome5/count.csv	61810bcf5192dbc9f85674963b7bd0d4
+results/healr/stats/sample_I/D_subgenome/chromosome5/rle.csv	2d0adcc72d4e3e464614d8120548ad84
+results/healr/stats/sample_I/D_subgenome/chromosome6/count.csv	0f092e12a357a3120797708f346e2899
+results/healr/stats/sample_I/D_subgenome/chromosome6/rle.csv	fbb96ee270482755365b79d2c307d576
+results/healr/stats/sample_I/D_subgenome/chromosome2/count.csv	c9d77ab2d208965e509c37fb95aa5925
+results/healr/stats/sample_I/D_subgenome/chromosome2/rle.csv	ce03d9b7968d449215320d2e7861580c
+results/healr/stats/sample_I/D_subgenome/chromosome7/count.csv	7cf1efe8d46389b04931df9515b9c378
+results/healr/stats/sample_I/D_subgenome/chromosome7/rle.csv	307eef723aa64761c882fe53de3db25c
+results/healr/stats/sample_I/D_subgenome/chromosome4/count.csv	edb3f2cf1a67d2e2427a4eacadc77baf
+results/healr/stats/sample_I/D_subgenome/chromosome4/rle.csv	f0c5b193f19f2d7088981037a1ff35dc
+results/healr/stats/sample_I/D_subgenome/chromosome3/count.csv	5ead56513db876f1ce0216a65b3fcee8
+results/healr/stats/sample_I/D_subgenome/chromosome3/rle.csv	e597ca40572b948e39d1e000249cf443
+results/healr/stats/sample_I/D_subgenome/chromosome1/count.csv	f327c107511d6283ef32b3094af022f8
+results/healr/stats/sample_I/D_subgenome/chromosome1/rle.csv	09b7ed397fd8259b08084878caf686e4
+results/healr/stats/sample_I/D_subgenome/total_D_subgenome.csv	c80195bd776638f9cbca1cfd06e08ff4
+results/healr/stats/sample_H/A_subgenome/chromosome5/count.csv	9c5c4b05f14332dde43692f1b86ee6f5
+results/healr/stats/sample_H/A_subgenome/chromosome5/rle.csv	cff238631e9d070a398e1536fcceb9ed
+results/healr/stats/sample_H/A_subgenome/chromosome6/count.csv	d4a648b7001c7856d08eda1be6e27a56
+results/healr/stats/sample_H/A_subgenome/chromosome6/rle.csv	a9f7050d8d5403997ade8434d4b54c81
+results/healr/stats/sample_H/A_subgenome/chromosome2/count.csv	7a210d62167f607f0e6d95290bab4c9b
+results/healr/stats/sample_H/A_subgenome/chromosome2/rle.csv	324a0d5d0e3561767151040cdaa153a3
+results/healr/stats/sample_H/A_subgenome/chromosome7/count.csv	58f2ca056b0afc26326923aa96987603
+results/healr/stats/sample_H/A_subgenome/chromosome7/rle.csv	de87505b410d2938d41d542e6eed2be8
+results/healr/stats/sample_H/A_subgenome/chromosome4/count.csv	6fcdd9f6662716cd54b20f1fcb3b111d
+results/healr/stats/sample_H/A_subgenome/chromosome4/rle.csv	f049bd7dac36e3195f999c887bbbba9d
+results/healr/stats/sample_H/A_subgenome/chromosome3/count.csv	61e64033c8c83f64a1155c28eeb8806d
+results/healr/stats/sample_H/A_subgenome/chromosome3/rle.csv	fe5bf5bed75ea20b617aa42ec7cfa097
+results/healr/stats/sample_H/A_subgenome/chromosome1/count.csv	c307da24056b30f7221244cac5a1d50d
+results/healr/stats/sample_H/A_subgenome/chromosome1/rle.csv	10aed3e2a0b557629f5524cd4d2a87be
+results/healr/stats/sample_H/A_subgenome/total_A_subgenome.csv	9882cea7b57c226c5e51c52ececfef9d
+results/healr/stats/sample_H/D_subgenome/chromosome5/count.csv	ae1802c4ba6c57c385dafcf8fa6b3740
+results/healr/stats/sample_H/D_subgenome/chromosome5/rle.csv	07b4e630553b708c89a821b0adb60687
+results/healr/stats/sample_H/D_subgenome/chromosome6/count.csv	f0e1f3fd10a710c871ecdaae4aa58318
+results/healr/stats/sample_H/D_subgenome/chromosome6/rle.csv	4628a66a32a4bcce0ea4549ca64ee188
+results/healr/stats/sample_H/D_subgenome/chromosome2/count.csv	6e43cf3798c99051fcc30b906c75192e
+results/healr/stats/sample_H/D_subgenome/chromosome2/rle.csv	3e6f30edebf6e77eaced40dbf5d04230
+results/healr/stats/sample_H/D_subgenome/chromosome7/count.csv	896df5a0eda27a8f756dce51061acd98
+results/healr/stats/sample_H/D_subgenome/chromosome7/rle.csv	c4b25036db4bc88807dcc86af8d75cdd
+results/healr/stats/sample_H/D_subgenome/chromosome4/count.csv	58d089e4761a4cad3f7910783bf96614
+results/healr/stats/sample_H/D_subgenome/chromosome4/rle.csv	6b78f95d5493f562512f1190e753a847
+results/healr/stats/sample_H/D_subgenome/chromosome3/count.csv	d73f7dcb6388a8bcd4a62ba2d9902977
+results/healr/stats/sample_H/D_subgenome/chromosome3/rle.csv	5e34874dd06ba9836938a1a17f76213b
+results/healr/stats/sample_H/D_subgenome/chromosome1/count.csv	f327c107511d6283ef32b3094af022f8
+results/healr/stats/sample_H/D_subgenome/chromosome1/rle.csv	09b7ed397fd8259b08084878caf686e4
+results/healr/stats/sample_H/D_subgenome/total_D_subgenome.csv	a0240badb6dbee1b7392b6f2e7e7ee1a
+results/healr/stats/sample_J/A_subgenome/chromosome5/count.csv	9c5c4b05f14332dde43692f1b86ee6f5
+results/healr/stats/sample_J/A_subgenome/chromosome5/rle.csv	cff238631e9d070a398e1536fcceb9ed
+results/healr/stats/sample_J/A_subgenome/chromosome6/count.csv	fece8a3144e03c51027112287a223b2b
+results/healr/stats/sample_J/A_subgenome/chromosome6/rle.csv	6d55ab4b0ad9947d074107f9092912ff
+results/healr/stats/sample_J/A_subgenome/chromosome2/count.csv	fc9552ba16d18f0481e2ec30e5d3f8d8
+results/healr/stats/sample_J/A_subgenome/chromosome2/rle.csv	fbe742bafa85c3058d5550698621c9f5
+results/healr/stats/sample_J/A_subgenome/chromosome7/count.csv	38b1e0c8a35c2336124ea9e35cdf1ac9
+results/healr/stats/sample_J/A_subgenome/chromosome7/rle.csv	c62c53fd4ba4b86e8413c3acdcbda31d
+results/healr/stats/sample_J/A_subgenome/chromosome4/count.csv	cda4b9058c3269bcead885771f208d59
+results/healr/stats/sample_J/A_subgenome/chromosome4/rle.csv	dc726fe11d19c4ea67264c48068274b6
+results/healr/stats/sample_J/A_subgenome/chromosome3/count.csv	391d318b2a87a8b98bbb0ea6efcc49f1
+results/healr/stats/sample_J/A_subgenome/chromosome3/rle.csv	f4eee04393ae4c83ea74323d127c26fd
+results/healr/stats/sample_J/A_subgenome/chromosome1/count.csv	f608fedf85044e3f8e113cec629f866f
+results/healr/stats/sample_J/A_subgenome/chromosome1/rle.csv	847d7ead3df0181eaf2b9bc5df4a742e
+results/healr/stats/sample_J/A_subgenome/total_A_subgenome.csv	66a4de21842857ba072dc08ed3eb7709
+results/healr/stats/sample_J/D_subgenome/chromosome5/count.csv	bb6dff9584e563ef51825eb28b46a91b
+results/healr/stats/sample_J/D_subgenome/chromosome5/rle.csv	8ed3158398bc20f613f2d0bfec047dcd
+results/healr/stats/sample_J/D_subgenome/chromosome6/count.csv	0f092e12a357a3120797708f346e2899
+results/healr/stats/sample_J/D_subgenome/chromosome6/rle.csv	fbb96ee270482755365b79d2c307d576
+results/healr/stats/sample_J/D_subgenome/chromosome2/count.csv	ec4ec6f967208d60f471b8b76e46983a
+results/healr/stats/sample_J/D_subgenome/chromosome2/rle.csv	05dd35e3c55ec2ddd58400e058f30ab3
+results/healr/stats/sample_J/D_subgenome/chromosome7/count.csv	21f7940c7448f7b5ba080e3bd79ca2aa
+results/healr/stats/sample_J/D_subgenome/chromosome7/rle.csv	5255be9b6edde8da1d564d2f7601384d
+results/healr/stats/sample_J/D_subgenome/chromosome4/count.csv	58d089e4761a4cad3f7910783bf96614
+results/healr/stats/sample_J/D_subgenome/chromosome4/rle.csv	6b78f95d5493f562512f1190e753a847
+results/healr/stats/sample_J/D_subgenome/chromosome3/count.csv	7da5f3fb416b4ac3f36b2f7e99189ad0
+results/healr/stats/sample_J/D_subgenome/chromosome3/rle.csv	5cc770d68c74137dd7fc020a138010c9
+results/healr/stats/sample_J/D_subgenome/chromosome1/count.csv	f327c107511d6283ef32b3094af022f8
+results/healr/stats/sample_J/D_subgenome/chromosome1/rle.csv	09b7ed397fd8259b08084878caf686e4
+results/healr/stats/sample_J/D_subgenome/total_D_subgenome.csv	42212d10e05a854d8807e0c85901c804
 
-results/MultiQC/multiqc_report.html	8c1e4df270d779c53646f07837ba996a
-results/eagle_rc/sample_I/sample_I_classified_D_subgenome.ref.bam	e8792a7e8c70b411e9e1d950e55f101f
-results/eagle_rc/sample_I/sample_I_classified_A_subgenome.ref.bam	b78850306b1dc672ef0d5ca1ebc4d731
-results/eagle_rc/sample_H/sample_H_classified_A_subgenome.ref.bam	4884788068f13af8459e6a5c78a32a05
-results/eagle_rc/sample_H/sample_H_classified_D_subgenome.ref.bam	418032818bd181ea8f53ac787e388c8e
-results/eagle_rc/sample_J/sample_J_classified_D_subgenome.ref.bam	ffec67e5617b26404c9d82b6aaef7176
-results/eagle_rc/sample_J/sample_J_classified_A_subgenome.ref.bam	a160f0332cccdefbf25afaccdd92c68b
+results/MultiQC/multiqc_report.html	4e3a4c54c9e98e98c8598d6e11de8bb4
+results/eagle_rc/sample_I/sample_I_classified_D_subgenome.unk.bam	08b9b8f90c510bc80470a00867f76aed
+results/eagle_rc/sample_I/sample_I_classified_D_subgenome.ref.bam	84a7d4f1a0d9fcf08da8a9608e6c8009
+results/eagle_rc/sample_I/sample_I_classified_A_subgenome.ref.bam	4eff66c00d11258e873b2f9993d2c864
+results/eagle_rc/sample_I/sample_I_classified_A_subgenome.unk.bam	a53ce6d57644daf6d3ed81eb9b42c052
+results/eagle_rc/sample_H/sample_H_classified_A_subgenome.unk.bam	9aa5de3cb6c9c699c2a849da9f5b2932
+results/eagle_rc/sample_H/sample_H_classified_A_subgenome.ref.bam	1887d8bfa2491d3d2026bed54f2b4a05
+results/eagle_rc/sample_H/sample_H_classified_D_subgenome.ref.bam	01920c54ffa099795154d6fc61eb6322
+results/eagle_rc/sample_H/sample_H_classified_D_subgenome.unk.bam	ec93a763d22c7b805902983d37c07f9f
+results/eagle_rc/sample_J/sample_J_classified_A_subgenome.unk.bam	237cdf96d8cb849b16c4ba767f92d114
+results/eagle_rc/sample_J/sample_J_classified_D_subgenome.unk.bam	87fa231beb4edaee4d2d488605036c36
+results/eagle_rc/sample_J/sample_J_classified_D_subgenome.ref.bam	96f1497cefb1ae98eb26cc9e3ac2f1c0
+results/eagle_rc/sample_J/sample_J_classified_A_subgenome.ref.bam	584873d35957bc097eaf32015bd4c939
 
-results/genespace/run_dir/bed/D_subgenome.bed	dffb405f5b4528b31b4901a4c89f5047
-results/genespace/run_dir/bed/A_subgenome.bed	53eca645503ff3f94ac07186aacdb1f3
-results/genespace/run_dir/peptide/A_subgenome.fa	d831a8b2954c8be605de1ea88a619c2a
-results/genespace/run_dir/peptide/D_subgenome.fa	2a3c4da07d1e232f315f56bf41569913
-results/genespace/run_dir/results/syntenicBlock_coordinates.csv	3bea0e358844c297088d063c38c22d2f
-results/genespace/run_dir/results/syntenicRegion_coordinates.csv	447ae714994bb1db8e351da817fa40c7
+results/genespace/run_dir/bed/D_subgenome.bed	a272ebb9e8e5e9af4f4735d212a7f6f6
+results/genespace/run_dir/bed/A_subgenome.bed	a92249f851fa5854f3a62a9cd282a90b
+results/genespace/run_dir/peptide/A_subgenome.fa	e04cc42eb653cf706584c47ae8d23b2c
+results/genespace/run_dir/peptide/D_subgenome.fa	43574d9299f00c7088d322d7435d9434
+results/genespace/run_dir/results/syntenicBlock_coordinates.csv	0aea098ec4e87644edd7863443628437
+results/genespace/run_dir/results/syntenicRegion_coordinates.csv	d02e547ca065066c4a44f068e7b86f79
+
+
+***************
+* PERFORMANCE *
+***************
+
+
+Run time (last snakemake call, until this report): 137:57:25
+
+Per rule: number of jobs, wall time (total and longest job), CPU time (total) and peak memory.
+rule                                           jobs   wall_total     wall_max    cpu_total    peak_mem_MB
+bwa_mem2                                          6     39:42:41      7:44:24   1850:49:32          63974
+bwa_mem2_index                                    2      0:52:39      0:28:57      0:52:00         106730
+change_classified_bam_filenames                   3      0:00:00      0:00:00      0:00:01             69
+compute_mappability                               2      4:15:18      2:16:24      4:10:59          48539
+count_gc                                          2      0:01:44      0:00:56      0:01:33              8
+define_bins                                       2      0:00:52      0:00:28      0:00:25              6
+download_MCScanX                                  1      0:00:12      0:00:12      0:00:04            154
+fastp_pe                                          3      1:12:37      0:25:10      9:47:43           1309
+healr_analysis                                    1      0:36:21      0:36:21      3:09:26           2608
+install_MCScanX                                   1      0:00:21      0:00:21      0:00:15            140
+install_eagle                                     1      0:01:55      0:01:55      0:00:10            123
+make_healr_polyploid_input_dir                    3      0:00:03      0:00:03      0:00:02             70
+make_read_classification_script                   3      0:00:00      0:00:00      0:00:01             69
+multiqc_dir                                       1      0:00:59      0:00:59      0:00:02            136
+parse_genespace_input                             1      0:10:25      0:10:25      0:12:49           6487
+qualimap                                          3      2:16:15      0:46:38      9:35:53          58429
+read_classification                               3    114:51:26     42:42:26    313:13:14              0
+rename_assemblies                                 2      0:00:52      0:00:28      0:00:22              6
+restore_chromosome_names_classified_bams          3      0:42:45      0:14:37      0:11:16             49
+run_genespace                                     1      0:09:58      0:09:58      0:21:02           4500
+sort_ref_bams                                     3      2:14:41      0:50:09     15:35:48          52898
