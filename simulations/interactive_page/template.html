@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEAL simulation benchmark: explore the results</title>
+<meta name="description" content="How well HEAL detects homoeologous exchanges in simulated allotetraploids, by subgenome divergence, reference distance, coverage, bin size, data type and filtering.">
+<style>
+:root{color-scheme:light;--bg:#fcfcfb;--card:#ffffff;--ink:#1a1a19;--ink2:#52514e;--muted:#898781;--line:#e1e0d9;--axis:#c3c2b7;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--grey:#b5b4ad;--b1:#9ec5f0;--b2:#2a78d6;--b3:#0d3f7a;
+--warn-bg:#fdf3dc;--warn-ink:#6b4a00;--ok-bg:#e7f4ec;--ok-ink:#0b5d33;--band:rgba(42,120,214,.10)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151515;--card:#1d1d1c;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--line:#2c2c2a;--axis:#45453f;
+--s1:#3987e5;--s2:#d95926;--s3:#199e70;--grey:#5f5e59;--b1:#1f5aa3;--b2:#3987e5;--b3:#a9cdf5;
+--warn-bg:#3a2f12;--warn-ink:#f3d48a;--ok-bg:#12301f;--ok-ink:#9fe0b8;--band:rgba(57,135,229,.16)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:26px;font-weight:600;margin:0 0 4px}h2{font-size:20px;font-weight:600;margin:56px 0 6px;scroll-margin-top:16px}h3{font-size:15px;font-weight:600;margin:0 0 8px}
+p{max-width:780px}.lead{color:var(--ink2);margin:0 0 18px}
+a{color:var(--s1)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 28px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink2);text-decoration:none}nav a:hover{color:var(--s1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 16px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+select,input[type=number]{width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--axis);border-radius:8px;background:var(--card);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.metric{background:var(--bg);border-radius:8px;padding:10px 12px}.metric .k{font-size:12px;color:var(--muted)}.metric .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:4px 0}.legend span{display:inline-flex;align-items:center;gap:5px}.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.note{border-radius:8px;padding:10px 12px;margin:8px 0 0;font-size:14px}.note.warn{background:var(--warn-bg);color:var(--warn-ink)}.note.ok{background:var(--ok-bg);color:var(--ok-ink)}.note.info{background:var(--bg);color:var(--ink2)}
+.muted{color:var(--muted);font-size:13px}svg{display:block;overflow:visible}svg text{fill:var(--muted);font-size:11px}svg .lab{fill:var(--ink2)}svg .ttl{fill:var(--ink);font-size:12px;font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden}.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink2);padding:5px 10px;cursor:pointer}.seg button.on{background:var(--s1);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 12px}.row>div{min-width:110px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}td.n,th.n{text-align:right}
+code{font-size:13px;background:var(--bg);padding:1px 4px;border-radius:4px}
+.stat{font-size:15px;color:var(--ink);margin:10px 0 0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:14px;margin:0}dt{color:var(--muted)}dd{margin:0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:5px 8px;border-radius:6px;opacity:0;transition:opacity .08s;max-width:320px;z-index:9}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>HEAL simulation benchmark</h1>
+<p class="lead">How well HEAL detects homoeologous exchanges, measured on simulated allotetraploid genomes with known exchanges. Choose conditions close to your own study system, or browse the results by parameter.</p>
+<nav>
+<a href="#explore">Explore your conditions</a><a href="#about">The simulations</a><a href="#divergence">Divergence</a>
+<a href="#size">Coverage, bin size and exchange size</a><a href="#filtering">Filtering</a><a href="#bisulfite">Standard DNA and bisulfite</a>
+<a href="#breaks">Where it breaks</a><a href="#robust">Fragmented references and three subgenomes</a><a href="#cost">Computational cost</a><a href="#code">Data and code</a>
+</nav>
+
+<section id="explore">
+<h2 style="margin-top:0">Explore your conditions</h2>
+<p class="lead">Pick the simulated condition closest to your data. Results use HEAL's default filtering without the read-count filter. Coverage is the total sequence divided by the size of one subgenome.</p>
+<div class="card">
+<div class="controls">
+<div><label for="x_p">Data type</label><select id="x_p"><option value="0">Standard DNA</option><option value="1">Bisulfite</option></select></div>
+<div><label for="x_D">Subgenome divergence (D)</label><select id="x_D"></select></div>
+<div><label for="x_h">Reference distance, subgenome 1</label><select id="x_h"></select></div>
+<div><label for="x_l">Reference distance, subgenome 2</label><select id="x_l"></select></div>
+<div><label for="x_c">Coverage</label><select id="x_c"></select></div>
+<div><label for="x_b">Bin size</label><select id="x_b"></select></div>
+</div>
+<div id="x_out"></div>
+</div>
+</section>
+
+<section id="about">
+<h2>The simulations</h2>
+<p>All genomes descend from one real ancestor, the <i>Arabidopsis halleri</i> assembly (225 Mb, 8 chromosomes). Each chromosome was evolved with AliSim along one tree per subgenome divergence, giving two subgenomes and, for each, references at set distances. The ancestor's exact repeats were restored in every genome. Each sample is a tetraploid with two copies of each subgenome; homoeologous exchanges replace an interval of one copy with the homoeologous interval of the other subgenome. Reads (2 × 150 bp) were simulated with Mason, as standard DNA or directional bisulfite reads carrying methylation from a real <i>A. halleri</i> methylome. HEAL v1.1.2 was run with its defaults and the calls scored against the known copy numbers.</p>
+<div class="card"><dl>
+<dt>Subgenome divergence (D)</dt><dd>0.02, 0.04, 0.06, 0.10, 0.15, 0.20 substitutions per site</dd>
+<dt>Reference distance (d)</dt><dd>0 (the subgenome itself), 0.004, 0.009, 0.02, 0.044, below D. Equal for both subgenomes, or 0.009 for one and another level for the other (10× only)</dd>
+<dt>Karyotypes</dt><dd>Five with 20 clusters of overlapping exchanges each (3:1, 1:3, 4:0 and 0:4 segments), one without exchanges for false calls</dd>
+<dt>Coverage</dt><dd>2, 5, 10, 20×. 10× is 2.25 Gb of sequence, or 2.5× per chromosome copy</dd>
+<dt>Bin size</dt><dd>1, 10 (HEAL's default) and 100 kb</dd>
+<dt>Filtering</dt><dd>Default: mappability 0.9 and GC filter on, read-count filter off; or no filtering</dd>
+<dt>Fragmented references</dt><dd>Both references broken to a contig N50 of 20 Mb, 10 Mb or 500 kb (D 0.10, references 0.009, standard DNA, 10×, 10 kb)</dd>
+<dt>Three subgenomes</dt><dd>Two subgenomes 0.10 apart and a third 0.15 from both, references 0.009 (standard DNA, 10×, 10 kb)</dd>
+</dl>
+<p class="muted" style="margin:12px 0 0"><b>Accuracy</b>: correct calls among exchanged genes that were called. <b>Recall</b>: correct calls among all exchanged genes with a synteny anchor (genes called without filtering). <b>Wrong calls on 2:2 genes</b>: balanced genes called as exchanged or discordant, among balanced genes with an anchor, in all six karyotypes. Discordant calls count as wrong.</p>
+</div>
+</section>
+
+<section id="divergence">
+<h2>Subgenome divergence and reference distance</h2>
+<p class="lead">With standard DNA, accuracy stays high when the references are within 0.009 of their subgenomes, from a subgenome divergence of 0.04 upwards. It drops when the subgenomes are very similar (D 0.02) and with more distant references, because more reads are assigned to the wrong subgenome. Bisulfite reads are misclassified less often, so bisulfite holds up at reference distance 0.02; at 0.044 too few bisulfite reads map, and accuracy falls below 45%.</p>
+<div class="card">
+<div class="row">
+<div><label>Measure</label><div class="seg" id="d_m"><button data-v="1" class="on">Accuracy</button><button data-v="0">Recall</button><button data-v="2">Wrong on 2:2</button></div></div>
+<div><label>Data type</label><div class="seg" id="d_p"><button data-v="0" class="on">Standard DNA</button><button data-v="1">Bisulfite</button></div></div>
+<div><label>Filtering</label><div class="seg" id="d_f"><button data-v="6" class="on">Filtered</button><button data-v="7">No filtering</button></div></div>
+<div><label for="d_c">Coverage</label><select id="d_c"></select></div>
+<div><label for="d_b">Bin size</label><select id="d_b"></select></div>
+</div>
+<div class="legend" id="d_leg"></div>
+<div id="d_plot"></div>
+<p class="muted">Equal reference distances for both subgenomes. The shaded band is the accuracy range of the conditions that work (references within 0.009, D 0.04 or more) at 10× and 10 kb.</p>
+</div>
+</section>
+
+<section id="size">
+<h2>Coverage, bin size and exchange size</h2>
+<p class="lead">Bin size trades resolution against robustness to low coverage. With the default 10 kb bins and filtering, exchanges over 250 kb are called with at least 96% accuracy at every coverage, including 2×, but exchanges under 50 kb with less than 50%. 1 kb bins resolve small exchanges (89–96% accuracy under 50 kb from 10×) but need coverage: at 2× they are less accurate than 10 kb bins. 100 kb bins are accurate only for exchanges over 1 Mb. Without filtering, 1 kb bins fail at 2× and stay less accurate than with filtering even at 20×.</p>
+<div class="card">
+<div class="row">
+<div><label>Measure</label><div class="seg" id="s_m"><button data-v="1" class="on">Accuracy</button><button data-v="0">Recall</button></div></div>
+<div><label>Data type</label><div class="seg" id="s_p"><button data-v="0" class="on">Standard DNA</button><button data-v="1">Bisulfite</button></div></div>
+<div><label>Coverage</label><div class="seg" id="s_c"><button data-v="2">2×</button><button data-v="5">5×</button><button data-v="10" class="on">10×</button><button data-v="20">20×</button></div></div>
+</div>
+<div class="legend" id="s_leg"></div>
+<div class="grid2"><div><h3>Filtered</h3><div id="s_f"></div></div><div><h3>No filtering</h3><div id="s_n"></div></div></div>
+<div id="s_tab" style="margin-top:12px"></div>
+<p class="muted">Pooled over the conditions that work: equal references within 0.009 of their subgenomes, D 0.04 or more. Filtering removes a different share of genes at each bin size (about 6%, 18% and 29% with 1, 10 and 100 kb bins), and the share also varies between exchange sizes, so recall mixes filtering losses with wrong calls; accuracy shows the wrong calls alone.</p>
+</div>
+</section>
+
+<section id="filtering">
+<h2>Filtering</h2>
+<p class="lead">Filtering out bins with low mappability or extreme GC content cuts wrong calls on balanced genes from about 3% to below 0.1% and raises accuracy from about 90% to 98% (conditions that work, 10×, 10 kb). It costs about 10 points of recall on exchanges above 250 kb. Without filtering every anchored gene gets a call, so recall and accuracy are the same.</p>
+<div class="card">
+<div class="row">
+<div><label>Data type</label><div class="seg" id="f_p"><button data-v="0" class="on">Standard DNA</button><button data-v="1">Bisulfite</button></div></div>
+<div><label for="f_c">Coverage</label><select id="f_c"></select></div>
+<div><label for="f_b">Bin size</label><select id="f_b"></select></div>
+</div>
+<div class="legend" id="f_leg"></div>
+<div class="grid3"><div id="f_0"></div><div id="f_1"></div><div id="f_2"></div></div>
+<p class="muted">One point per simulated condition. Wrong calls are on a logarithmic scale; zero is drawn at 0.01%. Hover a point for the run.</p>
+</div>
+</section>
+
+<section id="bisulfite">
+<h2>Standard DNA and bisulfite</h2>
+<p class="lead">Each point is one condition simulated with both data types. Points below the diagonal are worse with bisulfite reads (above it, for wrong calls).</p>
+<div class="card">
+<div class="row">
+<div><label>Measure</label><div class="seg" id="b_m"><button data-v="1" class="on">Accuracy</button><button data-v="0">Recall</button><button data-v="2">Wrong on 2:2</button></div></div>
+<div><label>Filtering</label><div class="seg" id="b_f"><button data-v="6" class="on">Filtered</button><button data-v="7">No filtering</button></div></div>
+<div><label for="b_b">Bin size</label><select id="b_b"></select></div>
+</div>
+<div class="legend" id="b_leg"></div>
+<div class="grid2" style="align-items:start"><div id="b_plot"></div><div id="b_stat"></div></div>
+</div>
+</section>
+
+<section id="breaks">
+<h2>Where it breaks, and how to recover</h2>
+<p class="lead">HEAL's failures follow one quantity: the share of reads assigned to the wrong subgenome. With a share <i>ε</i> going each way, a gene with <i>h</i> copies of subgenome 1 appears at 2 + (<i>h</i> − 2)(1 − 2<i>ε</i>) copies, so exchanges are compressed towards 2:2. A 4:0 exchange is called as 3:1 once <i>ε</i> passes 12.5%, and a 3:1 exchange as 2:2 once <i>ε</i> passes 25%.</p>
+<p>Misclassification has two sources. When the subgenomes are similar relative to the reference distance (D 0.02 with references at 0.009; D 0.04 with references at 0.02), reads fit both references about equally well. At higher D, misclassification of standard DNA reads comes from soft clipping: bwa-mem2 clips mismatching read ends, and HEAL runs EAGLE-RC with <code>--isc</code>, which ignores clipped bases, so a clipped alignment to the other subgenome's reference can outscore a full alignment to the read's own reference. Without <code>--isc</code>, misclassification at D 0.15 with references at 0.02 fell from 21% to 1% in a test on a subset of reads. Bismark aligns bisulfite reads end to end, which keeps their misclassification low.</p>
+<div class="card">
+<div class="row"><div><label>Data type</label><div class="seg" id="m_p"><button data-v="2" class="on">Both</button><button data-v="0">Standard DNA</button><button data-v="1">Bisulfite</button></div></div></div>
+<div class="legend" id="m_leg"></div>
+<div class="grid2"><div id="m_31"></div><div id="m_40"></div></div>
+<p class="muted">Equal references, 10 kb bins, 10×, filtered. Misclassification measured on the genome without exchanges. Dashed lines: limits predicted from misclassification alone.</p>
+</div>
+<h3 style="margin-top:24px">Recovering with healr</h3>
+<p>Two healr settings recover most failing conditions without rerunning the pipeline. With unequal reference distances, the subgenome with the farther reference gets fewer reads, so <code>method = "global"</code> (the default) shifts copy numbers genome-wide; <code>method = "local"</code> normalises each subgenome on its own. When misclassification compresses the copy-number levels, <code>manual_scale</code> sets the levels at which each copy number is called. The scales below were set by eye from the copy-number plots.</p>
+<div class="card"><div id="m_tab"></div>
+<p class="muted">10 kb bins, 10×, filtered. Bisulfite reads at reference distance 0.044 (D 0.10) were also curated, but no scale improved accuracy: too few reads map to references this distant.</p></div>
+<div class="card" style="margin-top:16px">
+<h3>A starting scale from misclassification</h3>
+<div class="row"><div style="max-width:200px"><label for="m_in">Misclassification ε (%)</label><input id="m_in" type="number" min="0" max="49" step="0.5" value="15"></div><div id="m_out" style="flex:1"></div></div>
+<p class="muted" style="margin:0">Expected levels for 0 to 4 copies under symmetric misclassification. One scale applies to all subgenomes, so it cannot correct misclassification that differs between them. Check the result against the copy-number plots.</p>
+</div>
+</section>
+
+<section id="robust">
+<h2>Fragmented references and three subgenomes</h2>
+<p class="lead">Both tests used standard DNA at 10× with 10 kb bins, subgenome divergence 0.10 and references 0.009 from their subgenomes. Fragmented references barely change the results, down to a contig N50 of 500 kb. With three subgenomes, HEAL performs as with two, except for the exchanges in which the most divergent subgenome loses both copies.</p>
+<div class="grid2" style="align-items:start">
+<div class="card"><h3>Fragmented references</h3><div id="r_frag"></div>
+<p class="muted" style="margin:8px 0 0">Both references broken into contigs with the given N50. Filtered results. Genes: anchored genes called without filtering in the genome without exchanges; fewer genes are anchored with short contigs.</p></div>
+<div class="card"><h3>Three subgenomes</h3><div id="r_tri"></div>
+<p class="muted" style="margin:8px 0 0">Subgenomes H and L are 0.10 apart, C is 0.15 from both; states are copies of H:L:C, 2:2:2 is balanced. Two karyotypes with exchanges; wrong calls are on their 2:2:2 genes.</p></div>
+</div>
+</section>
+
+<section id="cost">
+<h2>Computational cost</h2>
+<p class="lead">Alignment takes most of the CPU time, more so for bisulfite reads. The memory of read classification grows with the amount of sequence, about 2.8 GB per Gb for standard DNA and 2.0 GB per Gb for bisulfite reads, so it sets the memory needed for large genomes or deep sequencing; alignment memory stays about constant.</p>
+<div class="card">
+<div class="legend" id="c_leg"></div>
+<div class="grid2"><div><h3>CPU hours per sample</h3><div class="grid2" style="gap:8px"><div id="c_cpu0"></div><div id="c_cpu1"></div></div></div><div><h3>Peak memory per step</h3><div id="c_mem"></div></div></div>
+<p class="muted">Medians over samples of the equal-reference runs (32 cores). Coverage is the total sequence divided by the size of one subgenome (225 Mb).</p>
+</div>
+</section>
+
+<section id="code">
+<h2>Data and code</h2>
+<p>Every number on this page is in <a href="results.tsv" download>results.tsv</a>: one row per run, coverage and bin size, with recall, accuracy and wrong calls for each filtering and normalisation, accuracy by exchange type, recall and accuracy by exchange size and read misclassification. The page is built from the evaluation output by <code>build/build_site.R</code>.</p>
+</section>
+
+<footer>HEAL: <a href="https://github.com/kenji-yt/HEAL">github.com/kenji-yt/HEAL</a> · healr: <a href="https://github.com/kenji-yt/healr">github.com/kenji-yt/healr</a></footer>
+</div>
+<div id="tip"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+// row: [data type, D x100, ref 1, ref 2, coverage, bin kb, filtered, unfiltered, local, local unfiltered,
+//       recall by size: f, n, local, local unfiltered, misclassification, accuracy by size: f, n, local, local unfiltered]
+// metric vectors: [recall, accuracy, wrong on 2:2, accuracy 3:1, accuracy 4:0]
+const R = DATA.r.map(r => ({p:r[0],D:r[1],h:r[2],l:r[3],c:r[4],b:r[5],6:r[6],7:r[7],8:r[8],9:r[9],10:r[10],11:r[11],12:r[12],13:r[13],m:r[14],15:r[15],16:r[16],17:r[17],18:r[18]}));
+const LEV = {0:'sub',4:'d004',9:'d009',20:'d020',44:'d044'};
+const LEVLAB = {0:'subgenome itself',4:'0.004',9:'0.009',20:'0.02',44:'0.044'};
+const DS = [2,4,6,10,15,20], COVS = [2,5,10,20], BINS = [1,10,100];
+const SIZES = ['<50 kb','50–100 kb','100–250 kb','250–500 kb','0.5–1 Mb','1–2.5 Mb','>2.5 Mb'];
+const MEAS = ['Recall','Accuracy','Wrong calls on 2:2 genes'];
+const REFCOL = {0:'#f4b08c',4:'#ee9065',9:'#e66a35',20:'#c4501f',44:'#6a2410'};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $ = id => document.getElementById(id);
+const fmtD = d => (d/100).toFixed(2);
+const pct = v => v==null ? '–' : `${v}%`;
+const runName = r => `D${String(r.D*10).padStart(3,'0')}_${r.p?'WGBS':'DNA'}_H_${LEV[r.h]}_L_${LEV[r.l]}`;
+const find = q => R.find(r => r.p==q.p && r.D==q.D && r.h==q.h && r.l==q.l && r.c==q.c && r.b==q.b);
+const works = r => r.h==r.l && r.h<=9 && r.D>=4;
+const grp = r => r.h!=r.l ? 2 : works(r) ? 0 : 1;
+const GRPLAB = ['Conditions that work','D 0.02 or reference 0.02 or more','Unequal references'];
+const GRPCOL = () => [css('--s1'), css('--s2'), css('--s3')];
+const band = (() => { const a = R.filter(r => works(r) && r.c==10 && r.b==10).map(r => r[6][1]); return [Math.min(...a), Math.max(...a)]; })();
+const rowLabel = r => `${r.p?'Bisulfite':'Standard DNA'}, D ${fmtD(r.D)}, references ${LEVLAB[r.h]}${r.h!=r.l?' / '+LEVLAB[r.l]:''}, ${r.c}×, ${r.b} kb`;
+
+// ---- tooltip ----
+const tip = $('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t){ tip.style.opacity = 0; return; }
+  tip.textContent = t.dataset.tip; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+// ---- charts ----
+function frame(o){
+  const W = o.w, H = o.h, m = {l:o.ml||46, r:12, t:o.title?24:10, b:38};
+  return {W, H, m, iw: W-m.l-m.r, ih: H-m.t-m.b};
+}
+function yScale(o, f){
+  if (o.log){ const a = Math.log10(o.y0), b = Math.log10(o.y1); return v => f.m.t + (1 - (Math.log10(Math.max(o.y0, v)) - a)/(b - a))*f.ih; }
+  return v => f.m.t + (1 - (Math.max(o.y0, Math.min(o.y1, v)) - o.y0)/(o.y1 - o.y0))*f.ih;
+}
+function axes(f, Y, o){
+  let s = o.title ? `<text class="ttl" x="${f.m.l}" y="14">${o.title}</text>` : '';
+  if (o.band) s += `<rect x="${f.m.l}" y="${Y(o.band[1])}" width="${f.iw}" height="${Math.max(2, Y(o.band[0])-Y(o.band[1]))}" fill="${css('--band')}"/>`;
+  o.yt.forEach(t => s += `<line x1="${f.m.l}" x2="${f.W-f.m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${css('--line')}"/><text x="${f.m.l-6}" y="${Y(t)+4}" text-anchor="end">${o.yf(t)}</text>`);
+  if (o.yl) s += `<text class="lab" transform="translate(11 ${f.m.t+f.ih/2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
+  if (o.xl) s += `<text class="lab" x="${f.m.l+f.iw/2}" y="${f.H-4}" text-anchor="middle">${o.xl}</text>`;
+  return s;
+}
+function lineChart(el, series, o){
+  const f = frame({w: el.clientWidth || 600, h: o.h || 240, title:o.title, ml:o.ml}), Y = yScale(o, f);
+  const xs = o.x, x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const X = v => f.m.l + (o.cat ? (xs.indexOf(v)+0.5)/xs.length*f.iw : (v-x0)/(x1-x0)*f.iw);
+  let s = `<svg width="${f.W}" height="${f.H}" role="img" aria-label="${esc(o.aria||'')}">` + axes(f, Y, o);
+  xs.forEach(v => s += `<text x="${X(v)}" y="${f.H-f.m.b+16}" text-anchor="middle">${o.xf(v)}</text>`);
+  series.forEach(se => {
+    const pts = se.pts.filter(p => p[1]!=null);
+    if (pts.length>1) s += `<polyline fill="none" stroke="${se.col}" stroke-width="2" stroke-linejoin="round" stroke-dasharray="${se.dash||''}" points="${pts.map(p=>`${X(p[0])},${Y(p[1])}`).join(' ')}"/>`;
+    pts.forEach(p => s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${p[2]?6:4}" fill="${se.col}" stroke="${css('--card')}" stroke-width="2"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="10" fill="transparent" data-tip="${esc(se.name+': '+o.xf(p[0])+', '+o.yf(p[1]))}"/>`);
+  });
+  el.innerHTML = s + '</svg>';
+}
+function scatter(el, pts, o){
+  const f = frame({w: el.clientWidth || 400, h: o.h || 300, title:o.title, ml:o.ml}), Y = yScale(o, f);
+  const X = v => f.m.l + (Math.max(o.x0, Math.min(o.x1, v)) - o.x0)/(o.x1 - o.x0)*f.iw;
+  let s = `<svg width="${f.W}" height="${f.H}" role="img" aria-label="${esc(o.aria||'')}">` + axes(f, Y, o);
+  o.xt.forEach(t => s += `<text x="${X(t)}" y="${f.H-f.m.b+16}" text-anchor="middle">${o.xf(t)}</text>`);
+  (o.vlines||[]).forEach(v => s += `<line x1="${X(v)}" x2="${X(v)}" y1="${f.m.t}" y2="${f.m.t+f.ih}" stroke="${css('--ink2')}" stroke-dasharray="4 3"/>`);
+  if (o.diag) s += `<line x1="${X(o.x0)}" y1="${Y(o.y0)}" x2="${X(o.x1)}" y2="${Y(o.y1)}" stroke="${css('--axis')}" stroke-dasharray="4 3"/>`;
+  pts.forEach(p => s += p.hollow
+    ? `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4" fill="none" stroke="${p.col}" stroke-width="1.6" data-tip="${esc(p.tip)}"/>`
+    : `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="${p.col}" fill-opacity=".85" stroke="${css('--card')}" stroke-width="1.5" data-tip="${esc(p.tip)}"/>`);
+  el.innerHTML = s + '</svg>';
+}
+function strip(el, groups, o){  // groups: [{name, pts:[{y, col, tip}]}]
+  const f = frame({w: el.clientWidth || 300, h: o.h || 260, title:o.title, ml:o.ml}), Y = yScale(o, f);
+  const gw = f.iw / groups.length;
+  let s = `<svg width="${f.W}" height="${f.H}" role="img" aria-label="${esc(o.aria||'')}">` + axes(f, Y, o);
+  groups.forEach((g, i) => {
+    const cx = f.m.l + gw*(i+0.5);
+    s += `<text x="${cx}" y="${f.H-f.m.b+16}" text-anchor="middle">${g.name}</text>`;
+    const ys = g.pts.map(p => p.y).sort((a,b)=>a-b), med = ys[Math.floor(ys.length/2)];
+    g.pts.forEach((p, k) => { const j = ((k*0.6180339887) % 1 - 0.5) * gw * 0.6;
+      s += `<circle cx="${cx+j}" cy="${Y(p.y)}" r="3.5" fill="${p.col}" fill-opacity=".8" data-tip="${esc(p.tip)}"/>`; });
+    if (ys.length) s += `<line x1="${cx-gw*0.36}" x2="${cx+gw*0.36}" y1="${Y(med)}" y2="${Y(med)}" stroke="${css('--ink')}" stroke-width="2"/>`;
+  });
+  el.innerHTML = s + '</svg>';
+}
+function bars(el, cats, stacks, o){  // stacks: [{name, col, vals:[]}] stacked bottom-up
+  const f = frame({w: el.clientWidth || 300, h: o.h || 240, title:o.title, ml:o.ml}), Y = yScale(o, f);
+  const gw = f.iw / cats.length, bw = Math.min(34, gw*0.6);
+  let s = `<svg width="${f.W}" height="${f.H}" role="img" aria-label="${esc(o.aria||'')}">` + axes(f, Y, o);
+  cats.forEach((c, i) => {
+    const cx = f.m.l + gw*(i+0.5); let base = 0;
+    s += `<text x="${cx}" y="${f.H-f.m.b+16}" text-anchor="middle">${o.xf(c)}</text>`;
+    stacks.forEach(st => { const v = st.vals[i] || 0; const y1 = Y(base + v), y0 = Y(base);
+      if (v > 0) s += `<rect x="${cx-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0, y0-y1-1)}" rx="2" fill="${st.col}" data-tip="${esc(`${o.xf(c)}, ${st.name}: ${v.toFixed(2)} ${o.unit}`)}"/>`;
+      base += v; });
+  });
+  el.innerHTML = s + '</svg>';
+}
+const legend = (el, items) => el.innerHTML = items.map(([n,c,hollow]) => `<span><i class="sw" style="${hollow?`border:1.6px solid ${c};border-radius:50%`:`background:${c}`}"></i>${n}</span>`).join('');
+const pctAxis = {y0:0, y1:100, yt:[0,25,50,75,100], yf:v=>v+'%'};
+const logAxis = {log:true, y0:0.01, y1:100, yt:[0.01,0.1,1,10,100], yf:v=>v+'%'};
+
+// ---- controls ----
+function fill(sel, opts, val){ sel.innerHTML = opts.map(([v,t]) => `<option value="${v}"${v==val?' selected':''}>${t}</option>`).join(''); }
+const covOpts = COVS.map(c => [c, c+'×']), binOpts = BINS.map(b => [b, b+' kb']);
+fill($('x_D'), DS.map(d => [d, fmtD(d)]), 10);
+fill($('x_h'), Object.keys(LEVLAB).map(k => [k, LEVLAB[k]]), 9);
+fill($('x_l'), Object.keys(LEVLAB).map(k => [k, LEVLAB[k]]), 9);
+['x_c','d_c','f_c'].forEach(id => fill($(id), covOpts, 10));
+['x_b','d_b','f_b','b_b'].forEach(id => fill($(id), binOpts, 10));
+const state = {};
+function seg(id, key, fn){
+  const bs = $(id).querySelectorAll('button');
+  state[key] = +$(id).querySelector('.on').dataset.v;
+  bs.forEach(b => b.onclick = () => { bs.forEach(x => x.classList.remove('on')); b.classList.add('on'); state[key] = +b.dataset.v; fn(); });
+}
+
+// ---- explore ----
+function explore(){
+  const q = {p:+$('x_p').value, D:+$('x_D').value, h:+$('x_h').value, l:+$('x_l').value, c:+$('x_c').value, b:+$('x_b').value};
+  const r = find(q), out = $('x_out');
+  if (!r){
+    let why = 'This combination was not simulated.';
+    if (Math.max(q.h,q.l) >= q.D*10) why += ' References were only simulated closer to their subgenome than the subgenomes are to each other.';
+    else if (q.h!=q.l && !(q.h==9 || q.l==9)) why += ' Runs with unequal reference distances always have one reference at 0.009.';
+    else if (q.h!=q.l && q.c!=10) why += ' Runs with unequal reference distances were simulated at 10× only.';
+    out.innerHTML = `<div class="note info">${why}</div>`; return;
+  }
+  const loc = r.h!=r.l && r[8];
+  const best = loc ? r[8] : r[6], un = loc ? r[9] : r[7];
+  out.innerHTML = `<div class="grid2"><div>
+    <h3>Performance</h3>
+    <div class="metrics">
+      <div class="metric"><div class="k">Accuracy on exchanged genes</div><div class="v">${pct(best[1])}</div><div class="k">${pct(un[1])} without filtering</div></div>
+      <div class="metric"><div class="k">Exchange recall</div><div class="v">${pct(best[0])}</div><div class="k">${pct(un[0])} without filtering</div></div>
+      <div class="metric"><div class="k">Wrong calls on 2:2 genes</div><div class="v">${best[2]}%</div><div class="k">${un[2]}% without filtering</div></div>
+    </div>
+    <p class="muted">${loc ? 'With <code>method = "local"</code>, recommended when reference distances differ. ' : ''}Accuracy on 3:1 and 1:3 genes: ${pct(best[3])}; on 4:0 and 0:4 genes: ${pct(best[4])}. Definitions under <a href="#about">The simulations</a>.</p>
+    <div id="x_notes"></div>
+  </div><div>
+    <h3>Accuracy by exchange size</h3><div class="legend" id="x_leg"></div><div id="x_size"></div>
+    <h3 style="margin-top:12px">Accuracy across subgenome divergence</h3><div id="x_trend"></div>
+  </div></div>`;
+  const notes = [], m = r.m;
+  if (m){
+    const mx = Math.max(m[1], m[2]);
+    const said = r.h==r.l ? `${m[0]}%` : `${m[1]}% for reads of subgenome 1 and ${m[2]}% for reads of subgenome 2`;
+    if (mx > 25) notes.push(['warn', `Read misclassification is ${said} (above 25%): exchanges of both kinds (3:1 and 4:0) are compressed towards 2:2 and missed.`]);
+    else if (mx > 12.5) notes.push(['warn', `Read misclassification is ${said} (above 12.5%): exchanges where one subgenome has all four copies (4:0, 0:4) are called as 3:1 or missed.`]);
+    else notes.push(['ok', `Read misclassification is ${said}, below the 12.5% limit for 4:0 exchanges.`]);
+  }
+  if (loc && r[6][2] > 1) notes.push(['warn', `With the default <code>method = "global"</code>, ${r[6][2]}% of balanced genes are called wrongly: the subgenome with the farther reference gets fewer reads, shifting copy numbers genome-wide.`]);
+  if (r.p==1 && Math.max(r.h,r.l)==44) notes.push(['warn','Few bisulfite reads map to references this distant, so counts are noisy and many balanced genes are called wrongly. A manual scale did not improve the curated case (D 0.10).']);
+  if (r.h!=r.l && !r[8]) notes.push(['info','Local normalisation was evaluated at 10 kb only, so these results use the default global normalisation.']);
+  if (q.D==2) notes.push(['info','At D 0.02 the subgenomes are very similar, so reads fit both references and misclassification is high.']);
+  const man = DATA.m.find(x => x[0]==runName(r) && x[1]==q.c && q.b==10);
+  if (man && man[2] > best[1] + 2) notes.push(['ok', `Recovered with a manual scale: accuracy ${best[1]}% → ${man[2]}% with <code>manual_scale = c(${man[3]})</code>${man[4]?' and <code>method = "local"</code>':''}.`]);
+  else if (man) notes.push(['info', `A manual scale did not improve this condition further (${man[2]}%).${r.h!=r.l ? ' The two subgenomes are compressed by different amounts, and one scale cannot fit both.' : ''}`]);
+  $('x_notes').innerHTML = notes.map(n => `<div class="note ${n[0]}">${n[1]}</div>`).join('');
+  const sf = loc ? r[17] : r[15], sn = loc ? r[18] : r[16];
+  legend($('x_leg'), [['Filtered', css('--s1')], ['No filtering', css('--grey')]]);
+  lineChart($('x_size'), [{name:'No filtering', col:css('--grey'), pts: SIZES.map((s,i)=>[s, sn ? sn[i] : null])},
+                          {name:'Filtered', col:css('--s1'), pts: SIZES.map((s,i)=>[s, sf ? sf[i] : null])}],
+    {x:SIZES, cat:true, xf:s=>s.replace(' kb','k').replace(' Mb','M'), xl:'Size of the exchange', ...pctAxis, h:200, aria:'Accuracy by exchange size'});
+  const tr = DS.map(d => { const z = find({...q, D:d}); return [d, z ? (z.h!=z.l && z[8] ? z[8][1] : z[6][1]) : null, d==q.D]; });
+  lineChart($('x_trend'), [{name:'Accuracy', col:css('--s1'), pts:tr}],
+    {x:DS, xf:fmtD, xl:'Subgenome divergence (D)', ...pctAxis, h:180, aria:'Accuracy across subgenome divergence', band});
+}
+
+// ---- divergence ----
+function divergence(){
+  const c = +$('d_c').value, b = +$('d_b').value, k = state.dm, fi = state.df;
+  const series = [0,4,9,20,44].map(lv => ({name:'reference '+LEVLAB[lv], col:REFCOL[lv],
+    pts: DS.map(d => { const z = find({p:state.dp, D:d, h:lv, l:lv, c, b}); return [d, z ? z[fi][k] : null]; })}));
+  legend($('d_leg'), series.map(s => [s.name, s.col]));
+  lineChart($('d_plot'), series, {x:DS, xf:fmtD, xl:'Subgenome divergence (D)', ...(k==2 ? logAxis : pctAxis), yl:MEAS[k],
+    h:300, ml:56, aria:'Performance against subgenome divergence', band: k==1 ? band : null});
+}
+
+// ---- size ----
+function sizes(){
+  const P = DATA.pool.filter(x => x[0]==state.sp && x[1]==state.sc);
+  const cols = [css('--b1'), css('--b2'), css('--b3')];
+  legend($('s_leg'), BINS.map((b,i) => [b+' kb bins', cols[i]]));
+  ['global','none'].forEach(kind => {
+    const o = state.sm ? 16 : 9, yl = state.sm ? 'Accuracy' : 'Recall';
+    const series = BINS.map((b,i) => { const x = P.find(y => y[2]==b && y[3]==kind); return {name:b+' kb', col:cols[i], pts: SIZES.map((s,j) => [s, x ? x[o+j] : null])}; });
+    lineChart($(kind=='global' ? 's_f' : 's_n'), series, {x:SIZES, cat:true, xf:s=>s.replace(' kb','k').replace(' Mb','M'), xl:'Size of the exchange', ...pctAxis, yl, h:240, ml:56, aria:yl+' by exchange size, '+kind});
+  });
+  let t = `<table><tr><th>Bin size</th><th class="n">Recall, filtered</th><th class="n">Accuracy, filtered</th><th class="n">Wrong on 2:2, filtered</th><th class="n">Recall, no filtering</th><th class="n">Wrong on 2:2, no filtering</th></tr>`;
+  BINS.forEach(b => { const g = P.find(y => y[2]==b && y[3]=='global'), n = P.find(y => y[2]==b && y[3]=='none');
+    t += `<tr><td>${b} kb</td><td class="n">${g[4].toFixed(1)}%</td><td class="n">${g[5].toFixed(1)}%</td><td class="n">${g[6]}%</td><td class="n">${n[4].toFixed(1)}%</td><td class="n">${n[6]}%</td></tr>`; });
+  $('s_tab').innerHTML = t + '</table>';
+}
+
+// ---- filtering ----
+function filtering(){
+  const c = +$('f_c').value, b = +$('f_b').value, col = GRPCOL();
+  const rs = R.filter(r => r.p==state.fp && r.c==c && r.b==b);
+  legend($('f_leg'), GRPLAB.map((n,i) => [n, col[i]]));
+  if (!rs.length){ [0,1,2].forEach(k => $('f_'+k).innerHTML = '<p class="muted">Not simulated.</p>'); return; }
+  [0,1,2].forEach(k => {
+    const groups = [[6,'Filtered'],[7,'No filtering']].map(([fi,name]) => ({name, pts: rs.map(r => ({y: k==2 ? Math.max(0.01, r[fi][k]) : r[fi][k], col: col[grp(r)], tip: `${rowLabel(r)}: ${r[fi][k]}%`}))}));
+    strip($('f_'+k), groups, {title: MEAS[k], ...(k==2 ? logAxis : pctAxis), h:280, aria: MEAS[k]+' with and without filtering'});
+  });
+}
+
+// ---- bisulfite ----
+function bisulfite(){
+  const b = +$('b_b').value, k = state.bm, fi = state.bf, col = GRPCOL();
+  const pts = [];
+  R.filter(r => r.p==0 && r.b==b).forEach(r => { const w = find({...r, p:1}); if (w && r[fi] && w[fi]) pts.push({r, x:r[fi][k], y:w[fi][k]}); });
+  legend($('b_leg'), GRPLAB.map((n,i) => [n, col[i]]));
+  const lg = k==2, ax = lg ? {...logAxis, x0:0.01, x1:100, xt:[0.01,0.1,1,10,100], xf:v=>v+'%'} : {...pctAxis, x0:0, x1:100, xt:[0,25,50,75,100], xf:v=>v+'%'};
+  scatter($('b_plot'), pts.map(p => ({x: lg ? Math.max(0.01,p.x) : p.x, y: lg ? Math.max(0.01,p.y) : p.y, col: col[grp(p.r)],
+    tip: `${rowLabel(p.r).replace('Standard DNA, ','')}: ${p.x}% standard DNA, ${p.y}% bisulfite`})),
+    {...ax, xl:'Standard DNA', yl:'Bisulfite', diag:true, h:340, ml:56, aria:'Bisulfite against standard DNA'});
+  const worse = p => k==2 ? p.y > p.x : p.y < p.x, better = p => k==2 ? p.y < p.x : p.y > p.x;
+  const d = pts.map(p => k==2 ? p.x - p.y : p.y - p.x).sort((a,b)=>a-b), med = d.length ? d[Math.floor(d.length/2)] : 0;
+  const wk = pts.filter(p => works(p.r)), dw = wk.map(p => k==2 ? p.x - p.y : p.y - p.x).sort((a,b)=>a-b);
+  const nw = pts.filter(worse).length, nb = pts.filter(better).length;
+  $('b_stat').innerHTML = `<p class="stat">Across all ${pts.length} paired conditions at ${b} kb, ${fi==6?'filtered':'without filtering'}, bisulfite was worse in <b>${nw}</b>, better in <b>${nb}</b> and equal in ${pts.length-nw-nb}.</p>
+    <p class="stat">Median difference: <b>${med>0?'+':''}${med.toFixed(k==2?2:1)} points</b> (bisulfite minus standard DNA${k==2?', reversed so that negative is worse':''}).</p>
+    <p class="stat">In the conditions that work (${wk.length} pairs), the median difference is ${dw.length ? (dw[Math.floor(dw.length/2)]>0?'+':'')+dw[Math.floor(dw.length/2)].toFixed(k==2?2:1) : '–'} points.</p>
+    <p class="muted">Bisulfite does better than standard DNA with equal references at 0.02 and 0.044, where standard DNA reads are misclassified more often (see <a href="#breaks">Where it breaks</a>). It does much worse with unequal references under the default global normalisation, because the read yields of the two subgenomes differ more; <code>method = "local"</code> recovers most of this.</p>`;
+}
+
+// ---- breaks ----
+function breaks(){
+  const s1 = css('--s1'), s2 = css('--s2');
+  const rs = R.filter(r => r.h==r.l && r.c==10 && r.b==10 && r.m && (state.mp==2 || r.p==state.mp));
+  legend($('m_leg'), [['Standard DNA', s1], ['Bisulfite', s2], ['Bisulfite, reference 0.044', s2, true]]);
+  [[3,'m_31','3:1 and 1:3 genes',25],[4,'m_40','4:0 and 0:4 genes',12.5]].forEach(([k,id,t,lim]) =>
+    scatter($(id), rs.map(r => ({x:r.m[0], y:r[6][k], col: r.p ? s2 : s1, hollow: r.p==1 && r.h==44, tip:`${rowLabel(r)}: misclassification ${r.m[0]}%, accuracy ${r[6][k]}%`})),
+      {title:t, ...pctAxis, x0:0, x1:50, xt:[0,10,20,30,40,50], xf:v=>v+'%', xl:'Read misclassification', yl:'Accuracy', vlines:[lim], h:280, ml:56, aria:'Accuracy against misclassification, '+t}));
+}
+function manualTable(){
+  const ms = DATA.m.filter(x => x[1]==10);
+  const rows = ms.map(x => { const r = R.find(z => runName(z)==x[0] && z.c==10 && z.b==10); return {x, r}; }).filter(o => o.r).sort((a,b) => a.r.m[0]-b.r.m[0]);
+  let t = `<table><tr><th>Condition</th><th class="n">Misclassification</th><th class="n">Default</th><th class="n">Local</th><th class="n">Manual scale</th><th>manual_scale</th></tr>`;
+  rows.forEach(({x, r}) => {
+    const mis = r.h==r.l ? r.m[0]+'%' : `${r.m[1]}% / ${r.m[2]}%`;
+    t += `<tr><td>${r.p?'Bisulfite':'Standard DNA'}, D ${fmtD(r.D)}, ref. ${LEVLAB[r.h]}${r.h!=r.l?' / '+LEVLAB[r.l]:''}</td><td class="n">${mis}</td><td class="n">${r[6][1]}%</td><td class="n">${r.h!=r.l ? r[8][1]+'%' : '–'}</td><td class="n">${x[2] > (r.h!=r.l ? r[8][1] : r[6][1]) + 2 ? `<b>${x[2]}%</b>` : x[2]+'%'}</td><td><code>c(${x[3]})</code>${x[4]?' + local':''}${x[2] > (r.h!=r.l ? r[8][1] : r[6][1]) + 2 ? '' : ' <span class="muted">(no gain: misclassification differs between subgenomes)</span>'}</td></tr>`;
+  });
+  $('m_tab').innerHTML = t + `</table><p class="muted" style="margin:8px 0 0">Accuracy on exchanged genes; bold where the manual scale improved on the best default. For comparison, the conditions that work reach ${band[0]}–${band[1]}%. With unequal references, misclassification is given for reads of subgenome 1 / of subgenome 2.</p>`;
+}
+function calc(){
+  const m = Math.min(49, Math.max(0, +$('m_in').value || 0)) / 100;
+  const lv = [4*m, 1+2*m, 2, 3-2*m, 4-4*m].map(v => +v.toFixed(2));
+  $('m_out').innerHTML = `<p style="margin:0 0 4px"><code>manual_scale = c(${lv.join(', ')})</code></p><p class="muted" style="margin:0">Gap between levels: ${(1-2*m).toFixed(2)} copies${m>0.25?'; above 25% the levels for 1 and 3 copies sit closer to 2 than to their own value, so expect many errors.':''}</p>`;
+}
+
+// ---- fragmented references and three subgenomes ----
+function robust(){
+  const F = DATA.frag || [], T = DATA.tri || [];
+  const lab = l => l=='unfragmented' ? 'Unfragmented' : 'N50 ' + l.replace('Mb',' Mb').replace('kb',' kb');
+  $('r_frag').innerHTML = F.length ? `<table><tr><th>References</th><th class="n">Accuracy</th><th class="n">Recall</th><th class="n">Wrong on 2:2</th><th class="n">Genes</th></tr>` +
+    F.map(x => `<tr><td>${lab(x[0])}</td><td class="n">${x[2].toFixed(1)}%</td><td class="n">${x[1].toFixed(1)}%</td><td class="n">${x[3]}%</td><td class="n">${x[4].toLocaleString('en')}</td></tr>`).join('') + '</table>'
+    : '<p class="muted">Not available.</p>';
+  if (!T.length){ $('r_tri').innerHTML = '<p class="muted">Not available.</p>'; return; }
+  const g = (row, st) => T.find(x => x[0]==row && x[1]==st);
+  const f = g(38,'all exchanged'), n = g(1,'all exchanged');
+  let t = `<table><tr><th></th><th class="n">Filtered</th><th class="n">No filtering</th></tr>
+    <tr><td>Accuracy</td><td class="n">${f[3].toFixed(1)}%</td><td class="n">${n[3].toFixed(1)}%</td></tr>
+    <tr><td>Recall</td><td class="n">${f[2].toFixed(1)}%</td><td class="n">${n[2].toFixed(1)}%</td></tr>
+    <tr><td>Wrong on 2:2:2</td><td class="n">${f[4]}%</td><td class="n">${n[4]}%</td></tr></table>`;
+  const states = [...new Set(T.filter(x => x[1]!='all exchanged').map(x => x[1]))].sort();
+  t += `<h3 style="margin:16px 0 4px">Accuracy by exchange state</h3><table><tr><th>H:L:C</th><th class="n">Filtered</th><th class="n">No filtering</th></tr>` +
+    states.map(st => { const a = g(38,st), b = g(1,st); const v = a ? a[3].toFixed(1) + '%' : '–';
+      return `<tr><td>${st}</td><td class="n">${a && a[3]<90 ? `<b>${v}</b>` : v}</td><td class="n">${b ? b[3].toFixed(1)+'%' : '–'}</td></tr>`; }).join('') + '</table>';
+  $('r_tri').innerHTML = t;
+}
+
+// ---- cost ----
+function cost(){
+  const st = [['align','Alignment',css('--s1')],['class','Read classification',css('--s2')],['other','Other steps',css('--grey')]];
+  legend($('c_leg'), st.map(s => [s[1], s[2]]));
+  const val = (p,c,s,i) => { const x = DATA.cost.find(y => y[0]==p && y[1]==c && y[2]==s); return x ? x[i] : null; };
+  const ymax = Math.max(...[0,1].flatMap(p => COVS.map(c => st.reduce((a,s) => a + (val(p,c,s[0],3)||0), 0))));
+  const top = Math.ceil(ymax/4)*4;
+  [0,1].forEach(p => bars($('c_cpu'+p), COVS, st.map(s => ({name:s[1], col:s[2], vals: COVS.map(c => val(p,c,s[0],3))})),
+    {title: p ? 'Bisulfite' : 'Standard DNA', y0:0, y1:top, yt:[0,top/4,top/2,3*top/4,top], yf:v=>v.toFixed(0), xf:c=>c+'×', unit:'CPU hours', h:260, ml:p?30:40, aria:'CPU hours per sample'}));
+  const mtop = Math.ceil(Math.max(...DATA.cost.filter(x => x[2]!='other').map(x => x[4]))/10)*10;
+  const series = []; [0,1].forEach(p => st.slice(0,2).forEach(s => series.push({name:`${s[1]}, ${p?'bisulfite':'standard DNA'}`, col:s[2], dash: p ? '5 4' : '', pts: COVS.map(c => [c, val(p,c,s[0],4)])})));
+  lineChart($('c_mem'), series, {x:COVS, xf:c=>c+'×', xl:'Coverage', y0:0, y1:mtop, yt:[0,mtop/4,mtop/2,3*mtop/4,mtop], yf:v=>v+' GB', h:260, ml:56, aria:'Peak memory per step'});
+  $('c_mem').insertAdjacentHTML('beforeend', '<p class="muted" style="margin:4px 0 0">Solid: standard DNA. Dashed: bisulfite.</p>');
+}
+
+['x_p','x_D','x_h','x_l','x_c','x_b'].forEach(id => $(id).onchange = explore);
+['d_c','d_b'].forEach(id => $(id).onchange = divergence);
+['f_c','f_b'].forEach(id => $(id).onchange = filtering);
+$('b_b').onchange = bisulfite; $('m_in').oninput = calc;
+seg('d_m','dm',divergence); seg('d_p','dp',divergence); seg('d_f','df',divergence);
+seg('s_m','sm',sizes); seg('s_p','sp',sizes); seg('s_c','sc',sizes); seg('f_p','fp',filtering);
+seg('b_m','bm',bisulfite); seg('b_f','bf',bisulfite); seg('m_p','mp',breaks);
+const all = () => { explore(); divergence(); sizes(); filtering(); bisulfite(); breaks(); manualTable(); calc(); robust(); cost(); };
+all();
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(all, 150); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', all);
+</script>
+</body></html>

@@ -1,0 +1,675 @@
+**************
+*    HEAL    *
+**************
+
+
+Reproducibility report for HEAL.
+Run date & time: 2026-11-16 02:08:00
+
+
+********************
+*    Parameters    *
+********************
+
+
+Number of allocated cores: 64
+Input directory: ../DNA
+Bin size: 10000
+Filtering parameters: Default
+Soft clipping: False
+
+
+********************
+* Operating System *
+********************
+
+
+Operating System: Ubuntu
+Version: 24.04.5 LTS (Noble Numbat)
+
+
+**************
+* INPUT DATA *
+**************
+
+
+Linux md5sum checksums for the input files
+polyploids
+HM_RS7_G1_1
+-	d41d8cd98f00b204e9800998ecf8427e
+HM_RS7_G1_2
+-	d41d8cd98f00b204e9800998ecf8427e
+HM_RS7_G1_3
+-	d41d8cd98f00b204e9800998ecf8427e
+HM_RS7_G4_1
+-	d41d8cd98f00b204e9800998ecf8427e
+HM_RS7_G4_2
+-	d41d8cd98f00b204e9800998ecf8427e
+HM_RS7_G4_3
+-	d41d8cd98f00b204e9800998ecf8427e
+LL_RS7_G1_1
+-	d41d8cd98f00b204e9800998ecf8427e
+LL_RS7_G1_2
+-	d41d8cd98f00b204e9800998ecf8427e
+LL_RS7_G1_3
+-	d41d8cd98f00b204e9800998ecf8427e
+LL_RS7_G4_1
+-	d41d8cd98f00b204e9800998ecf8427e
+LL_RS7_G4_2
+-	d41d8cd98f00b204e9800998ecf8427e
+LL_RS7_G4_3
+-	d41d8cd98f00b204e9800998ecf8427e
+subgenomes
+A.halleri
+../DNA/subgenomes/A.halleri/Ahal_genome_8chr.fa	35fa16d16b517e7ea5b849c3b01237c1
+../DNA/subgenomes/A.halleri/Ahal_ryohei_renamed.gff	02b63dce1a8877df0a82237caaa75bd1
+../DNA/subgenomes/A.halleri/Ahal_genome_8chr.fa.fai	2a91ddbe1fa502c5d9c4f4cd9c0ccd4d
+A.lyrata
+../DNA/subgenomes/A.lyrata/Alyr_genome_8chr.fa.index	59852d5469b6c71f22b70cca6ad42183
+../DNA/subgenomes/A.lyrata/Alyr_ryohei_renamed.gff	f0c31fe6dbbca5a20ba22b89be69a529
+../DNA/subgenomes/A.lyrata/Alyr_genome_8chr.fa	46a70e58d4025f4f65a392cd40b10010
+../DNA/subgenomes/A.lyrata/Alyr_genome_8chr.fa.fai	81595f17ad0ddf6ba6805a2df17ebc83
+
+
+*********
+* TOOLS *
+*********
+
+
+HEAL=1.1.1
+- healr=1.1.0 (GitHub kenji-yt/healr@v1.1.0)
+- conda environments:
+  defining bins, counting GC content and computing mappability:
+    - bedtools=2.31.1
+    - samtools=1.25
+    - genmap=1.3.0
+    - seqkit=2.14.0
+  counting reads in bins, inferring copy numbers and aligning subgenomes (healr):
+    - git=2.56.0
+    - r-base=4.5.3
+    - r-remotes=2.5.0
+    - bioconductor-iranges=2.46.0
+    - bioconductor-genomicranges=1.64.0
+    - bioconductor-dnacopy=1.86.0
+    - bioconductor-rsubread=2.24.0
+    - r-data.table=1.18.6.1
+    - r-foreach=1.5.2
+    - r-doparallel=1.0.17
+    - r-withr=3.0.3
+    - r-ggplot2=4.0.3
+    - r-mass=7.3_66
+    - r-viridis=0.6.5
+    - r-patchwork=1.3.2
+    - r-svglite=2.2.2
+    - r-scales=1.4.0
+
+snake-EAGLE-RC=1.1.0
+eagle-rc=v1.1.3 (built with htslib=1.25)
+Tools used through snakemake wrappers (release v9.19.4):
+  bwa-mem2/index:
+    - bwa-mem2=2.3
+  bwa-mem2/mem:
+    - bwa-mem2=2.3
+    - samtools=1.24
+    - picard-slim=3.5.0
+    - snakemake-wrapper-utils=0.10.0
+  fastp:
+    - fastp=1.4.0
+  multiqc:
+    - multiqc=1.35
+    - snakemake-wrapper-utils=0.10.0
+Tools in the workflow's conda environments:
+  building EAGLE-RC and htslib:
+    - gcc=16.2.0
+    - binutils=2.46.1
+    - xz=5.8.3
+    - zlib=1.3.2
+    - git=2.56.0
+    - make=4.4.1
+  quality reports of the classified reads:
+    - qualimap=2.3
+  reads classification with three subgenomes (EAGLE-RC):
+    - python=3.14.10
+    - numpy=2.5.4
+    - scipy=1.18.1
+  writing the reproducibility report:
+    - git=2.56.0
+    - curl=8.23.0
+  restoring chromosome names and sorting classified reads:
+    - samtools=1.25
+
+snake-GENESPACE=1.1.1
+- GENESPACE=1.3.1 (GitHub jtlovell/GENESPACE@7561036be821e333c1dfb52461ccec7222e95582)
+- MCScanX=commit 0956cb8f900c152e2be8ba3196829e50ab454b94 (GitHub wyp1125/MCScanX)
+- conda environment (parsing annotations (AGAT), building MCScanX and running GENESPACE with OrthoFinder):
+    - gxx=14.4.0
+    - openjdk=25.0.2
+    - binutils=2.46.1
+    - git=2.56.0
+    - r-base=4.4.3
+    - perl=5.32.1
+    - python=3.14.10
+    - numpy=2.3.5
+    - orthofinder=2.5.5
+    - diamond=2.2.8
+    - agat=1.6.1
+    - fastx_toolkit=0.0.14
+    - gawk=5.4.1
+    - r-remotes=2.5.0
+    - bioconductor-biostrings=2.74.0
+    - bioconductor-rtracklayer=1.66.0
+    - make=4.4.1
+    - r-mass=7.3_66
+    - r-ggplot2=4.0.3
+    - r-r.utils=2.13.0
+    - r-generics=0.1.4
+    - r-igraph=2.3.4
+    - r-dbscan=1.2.6
+    - r-data.table=1.18.6.1
+    - sed=4.10
+
+
+
+****************
+* OUTPUT FILES *
+****************
+
+
+Linux md5sum checksums for the output files
+results/healr/stats/HM_RS7_G4_3/A.halleri/total_A.halleri.csv	0baf57230d2bc7667dd2802c282e4bd7
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr8/count.csv	c4cfca40c4ba5fec8ea4964c7c27daa7
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr8/rle.csv	8ba3022158cda548705d21ce3580c115
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr3/count.csv	fc3a562daee561d2a70135d69f4a8794
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr3/rle.csv	a1e6c8fd38e50c4213c87e4e4b5ca159
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr1/count.csv	81781e1a2cad9252a1a36aba509f2f40
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr1/rle.csv	bcd392df299f84cad6d36f25c87711f7
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr4/count.csv	d6684f1e03fbf0fccea59793c4cc5adb
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr4/rle.csv	3b7445cd09564c3efb7d5c194097194c
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr6/count.csv	bc9b00e0ba5b757bcfb18022857e675c
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr6/rle.csv	8ecf2cbe84e8969dd388b9f71a8e55f1
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr5/count.csv	f0898b707e3592e146b19d2ff0d9197e
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr5/rle.csv	b392096518fa48b0d5fa9d1896f96c24
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr2/count.csv	6dc0536d871108338117cd3d86f6110c
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr2/rle.csv	e8dc7556e1283e7550423aa30663d3bf
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr7/count.csv	e0f85a11f09c9dafb9707fb13566e65d
+results/healr/stats/HM_RS7_G4_3/A.halleri/chr7/rle.csv	9da5c989b58b3384b08aaaafd452bab2
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr8/count.csv	be77c9d7c11f3bf035992e31c5e3256a
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr8/rle.csv	585db562bd529597a72e2d4a5d96222e
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr3/count.csv	84ad56552519249b1185cbdefe4d0eeb
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr3/rle.csv	eedb9f481a3e3f5f972d2cf83c19b20d
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr1/count.csv	28c6e2866a59e2db33c8ae2554786908
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr1/rle.csv	416615368847418dd7f61b5597be3443
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr4/count.csv	2624e4df08fc95a4ec9cdb50488f5c54
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr4/rle.csv	922bb103b1bcbd52e388d76ec9eeb0aa
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr6/count.csv	d46e4f4dbe31724f65fd59f259c1f2d5
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr6/rle.csv	e4e614f1e5d90b42ae68fcbea495f859
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr5/count.csv	57c39d727a40b8bb84e10a74c8e54764
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr5/rle.csv	4d83e086d42fe05ca921affea63586b1
+results/healr/stats/HM_RS7_G4_3/A.lyrata/total_A.lyrata.csv	14522a7711aafb5b2549ce9cd62b509b
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr2/count.csv	3918049f62992978e81921d216e28a8a
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr2/rle.csv	367cf874a60ab26a22987410ef280fe2
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr7/count.csv	569c95ff086f339d62521cce4f379dd7
+results/healr/stats/HM_RS7_G4_3/A.lyrata/chr7/rle.csv	8c7b6c2ccea6b32cff116f9decf95b52
+results/healr/stats/HM_RS7_G4_1/A.halleri/total_A.halleri.csv	c46998039a66306f7e44b4cd1eef9f83
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr8/count.csv	5d94cc78d0f5f4b84b8182f0d961d608
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr8/rle.csv	8551940639fdd575d391bb7febeb7b09
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr3/count.csv	4b4dba748d88d1d7339a70c26d8d4328
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr3/rle.csv	94668a903663cbddac9435d9a3d9a725
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr1/count.csv	5ea13e7d71445d776a2374304b51a66f
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr1/rle.csv	9512b4235a8b97108c96cb586e0924d0
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr4/count.csv	4dfcd14189c77a4a6fa96501911ea590
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr4/rle.csv	614622fae92458a329aed8c4f6822105
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr6/count.csv	bf4ada3b44fc798fdffb29f058628d90
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr6/rle.csv	ec0e80295481c6aa5fdf5a5821c36ff9
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr5/count.csv	907fe9cfe1a34cb5fae762a55e95b2b6
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr5/rle.csv	6adda6dae62a4551276a996367935feb
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr2/count.csv	10253c33cd3b29b5ce33ace1bbf06fb3
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr2/rle.csv	e9878765cf06ae017a05b57b569f0943
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr7/count.csv	7dc930055e9f77fc776513737c4fcf46
+results/healr/stats/HM_RS7_G4_1/A.halleri/chr7/rle.csv	e586833e2df50ae15431d361aeeca925
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr8/count.csv	be77c9d7c11f3bf035992e31c5e3256a
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr8/rle.csv	585db562bd529597a72e2d4a5d96222e
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr3/count.csv	4dc4e7954df6e5a05b460d3f5bb292da
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr3/rle.csv	f83a5b32c10cb2ff48d77b93bd2fd339
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr1/count.csv	0c7a2501069d61f28463168df55f1d83
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr1/rle.csv	9201336e218a24cef7fb1f8e4ff7ddde
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr4/count.csv	f22df7bd83e2c368bb6c3b713685f3f9
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr4/rle.csv	f3fc3b6b00e1d28bf2c3ff7ed48b8eb9
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr6/count.csv	94f46f85df56d67d36f06ae3e3ca5130
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr6/rle.csv	9408b2f9d4d26e5d5aed40c3e26a36ea
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr5/count.csv	ce6780a0ef8e5f4de007e73ca368acf6
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr5/rle.csv	1dc5f1e075d94dd159372c67f3a46256
+results/healr/stats/HM_RS7_G4_1/A.lyrata/total_A.lyrata.csv	aa5ef42a1835e8af8ccda77a88e715f9
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr2/count.csv	85b6961386cd58918a5b8c03726fffe1
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr2/rle.csv	1763ef70ef68033450d58e85b7f0de02
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr7/count.csv	86f16c5f6d6b373c27ff3a02a2ce8da3
+results/healr/stats/HM_RS7_G4_1/A.lyrata/chr7/rle.csv	f29dfb09a24cf80943c07824438558b1
+results/healr/stats/LL_RS7_G1_1/A.halleri/total_A.halleri.csv	3aa1af37aa3da90ec340188823881b79
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr8/count.csv	94592a49eb740c34115c81081c2525c6
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr8/rle.csv	e7fb640c2b47b89430a64309ff3612b1
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr3/count.csv	9ccd7dfa76dc0d91b929966a7ef4d133
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr3/rle.csv	552b9a96145061d0f9ac6b5ef3d205f7
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr1/count.csv	1723720d671bdc8ae7c1ea4b88867b5b
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr1/rle.csv	5dbcbe2c857b938e566ce9a9ac4f9f2b
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr4/count.csv	a4e27c216a82b75ebeec4feda90ef4b7
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr4/rle.csv	32c0e028c424465ed0eb3c78bd60a1cc
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr6/count.csv	24f429509f205a56251cd835d3a030e6
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr6/rle.csv	1eec8c0ae184d72fdd4cb39c1bf9c3d1
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr5/count.csv	def5134e4315044f1106c09022d2108d
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr5/rle.csv	a80cf9e403ea893fc2e6b38423bbe726
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr2/count.csv	4899e5ee99799fe6a92b75fc2e78fab4
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr2/rle.csv	8b780b685bda50de790fdbf293035a0f
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr7/count.csv	28f4e8cdfd8739ac8635c95fa26731f9
+results/healr/stats/LL_RS7_G1_1/A.halleri/chr7/rle.csv	e80d37cabea39c1bc0aa56c43821c282
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr8/count.csv	791c6276c137f7676f5fdf95ae443670
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr8/rle.csv	da83da3ae0310b985acc5aa35fb80f33
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr3/count.csv	5f74539379f575869ca24fdee828f5f8
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr3/rle.csv	90e1da1af3a3674726066c7411e4303a
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr1/count.csv	869b4813b840291af3f811b3ba9d5b7b
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr1/rle.csv	854676adc88aed3ff2faeec12ea18b5e
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr4/count.csv	b9766745a265ebbe1290c8b4dac1fe0a
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr4/rle.csv	fa0b99ce8d8db37e8e5c10d7625a8696
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr6/count.csv	ac632acbefa233bd3cc9046fb29f59b1
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr6/rle.csv	7ccaa1a4e1bbb1f4f4e97a54553cb538
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr5/count.csv	dcae2c3d6b17ebfb609ccf89de55a06a
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr5/rle.csv	bb904153e822723d0c1c0bd7e9d7c5f0
+results/healr/stats/LL_RS7_G1_1/A.lyrata/total_A.lyrata.csv	437e724f0417c4b975a8f0c68190732e
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr2/count.csv	d523fdc96829ea3c05a5c98e9b62a29d
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr2/rle.csv	a77ff9ca5cfb8cbde2fbd6939a955c56
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr7/count.csv	304d7b76e252da53cbe0356b9952cf63
+results/healr/stats/LL_RS7_G1_1/A.lyrata/chr7/rle.csv	d2049afb392f6e6bff8150aedbb8b57e
+results/healr/stats/LL_RS7_G1_3/A.halleri/total_A.halleri.csv	bcef8d222a323b21a4638e1c996c393d
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr8/count.csv	6113af301030bae36fab5090bf66119a
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr8/rle.csv	a5cb37cb400d458de2cd8553bcd76f3e
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr3/count.csv	519cc75036b2d823c4525e0e6efc74b4
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr3/rle.csv	fc42c808493ab3c2108ffd760b796ca5
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr1/count.csv	231ef2c73697315a6c0f927ad2f633b8
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr1/rle.csv	1be8db26559a8dfecb8e9f2412eb218f
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr4/count.csv	246c7dc13c0f7f444ed43bc77cae1c98
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr4/rle.csv	60b06e1bfcd1223decbc79fa4c2cde7e
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr6/count.csv	5722cfadb48ab19d03fa0cfc6919c0bc
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr6/rle.csv	4aec15704efb146e5b66b86716458c47
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr5/count.csv	adfc2279ae337e5221bd0c8f3e3616a7
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr5/rle.csv	f2d5f754bc8db4cbe8f94da743493938
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr2/count.csv	96150768d80c26b5b5f6034fd0e6f3de
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr2/rle.csv	e3002d69b75c69675788289eb5f4b716
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr7/count.csv	4b2fa6e790aea3b422d71aeaa26a842b
+results/healr/stats/LL_RS7_G1_3/A.halleri/chr7/rle.csv	a2cf6ad1eb18860b367c3c1a0dbe7917
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr8/count.csv	bb7e504eb1cbb8685d19467f8110f826
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr8/rle.csv	8730df13a39c05868964bceafa54e8d7
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr3/count.csv	abc9d8cf31870559a550de0d0f0452a9
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr3/rle.csv	19eaedec88305d0e3bcf7ae3b33e575c
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr1/count.csv	f057828591f77185a578fc81e62e8d41
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr1/rle.csv	025a8b20fb6e7538a9cb62eb3ac03d7f
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr4/count.csv	f272b95cadc59650fa29decab68aba90
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr4/rle.csv	05a9f871f698f514cf6c8701688e1aa6
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr6/count.csv	ebac33eb2ec3304fac67bf8e98990d3c
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr6/rle.csv	9c3f4a4a150e9bb940950663095a3e88
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr5/count.csv	167ebe2157584b215e379d33e1446909
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr5/rle.csv	220ff2770ce5ab66227e5d11d1c6e977
+results/healr/stats/LL_RS7_G1_3/A.lyrata/total_A.lyrata.csv	f722edf97a46c31a02ea2360667f83d7
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr2/count.csv	268223915cffbf7af631e010e8e7235d
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr2/rle.csv	89e2f9037873d45b11b13f2c74956766
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr7/count.csv	72ea940aff50ffd622395a19c73bb792
+results/healr/stats/LL_RS7_G1_3/A.lyrata/chr7/rle.csv	edb66b14a62dee1a0aa5929cbdfad22d
+results/healr/stats/HM_RS7_G1_3/A.halleri/total_A.halleri.csv	c7b6ef83d981507c86afba954ff2a139
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr8/count.csv	59065e03541f3d5c77d76b23af14ee2a
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr8/rle.csv	64ac4a5dbbe14efef3ddaffbe8793e4f
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr3/count.csv	ffcc50245f55cdd11167accac820229b
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr3/rle.csv	34784a9ce4ecc4daf0ff52e40e826382
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr1/count.csv	e7bd1913a407ba4ab24d007fa5f2a5f6
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr1/rle.csv	9559b17a2ab9d99540d9353a4c98a284
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr4/count.csv	1840c1422717071aab5c6043dea55699
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr4/rle.csv	aa13a7afb8d00766e7215e30191eb10c
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr6/count.csv	94ac23667b7bc67f72cc545e59717d17
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr6/rle.csv	cb84b2b9a255389b183e008b24c2c5a6
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr5/count.csv	86956ead766ed8471020be9d03cb7b65
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr5/rle.csv	8192a99dbd8010f82cce93ebad68297d
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr2/count.csv	8166b64d0668f7c9c50090ca641337c2
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr2/rle.csv	fcc1926bfb931cfaafcce9615041c25d
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr7/count.csv	52c54e7bb96f300de6e80aee2d6b0684
+results/healr/stats/HM_RS7_G1_3/A.halleri/chr7/rle.csv	4387dd99f4e0d6714c54ae65ba1fb80f
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr8/count.csv	d26260ea592b350964bc9c99e127d8a5
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr8/rle.csv	5000b8b5db1d4757a255a4bb0cac4260
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr3/count.csv	fd440cf98d8b223b0ba59f60ef4f84b3
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr3/rle.csv	d7b1c74fa1fed034c10379772f16db93
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr1/count.csv	86b0e4e278fb2ab6d9e0eaf16049373d
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr1/rle.csv	b8ca1e8149b74e19c5cc868658814017
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr4/count.csv	45152b221ea7383d57cdfd08a75ada93
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr4/rle.csv	582c6f920e2f5fc26260d1b09efcf96d
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr6/count.csv	314c7e39b1855264a7127d3335fe03ac
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr6/rle.csv	7e17e02e06052ab1f2ff481eecba0339
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr5/count.csv	048293280f1f75d5079ad0b295ad0f9d
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr5/rle.csv	7ed04c7112f7fd9412fddc29d9e53a21
+results/healr/stats/HM_RS7_G1_3/A.lyrata/total_A.lyrata.csv	14dd9e5afa28cddc70db5d6f5c586d5b
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr2/count.csv	94a0015af960cdeb9586a6bc015392db
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr2/rle.csv	d9ad08e7515820d37b0c7c768b8c6b55
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr7/count.csv	a3bbaf711f25d10490849f87a0ed8edf
+results/healr/stats/HM_RS7_G1_3/A.lyrata/chr7/rle.csv	0e5c12b318457b689b4fe04e3dedf3c7
+results/healr/stats/LL_RS7_G4_1/A.halleri/total_A.halleri.csv	6abec586df3e7527a8c8b9aad2bfedad
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr8/count.csv	18b358686a73bd4b9b0dbf2dbc98d6af
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr8/rle.csv	352f24f0edab8cc1131286d4767b2234
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr3/count.csv	ff01229ed65e2fee841b6cc22e34c821
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr3/rle.csv	fefd092316225c3b2f25cac90941fd2c
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr1/count.csv	eedeade07bd654ac104a00dcfd784cbc
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr1/rle.csv	6ed42cc8aa61dc335a3a77bd74ed348e
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr4/count.csv	f8fa31a7d617db7b998d908b0666ae5b
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr4/rle.csv	5f3e309a23389e1b22162bdd4a6db995
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr6/count.csv	5de7d51b8ca00932cdc635930c59faa6
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr6/rle.csv	0b151b1863a13d62d523199a0002a60f
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr5/count.csv	fccbb68e323b1e48025dc8c120192459
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr5/rle.csv	f7bc1b0116df36ab4d9d24e1f0787b69
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr2/count.csv	483308e9d2fe4efdbb824003d3b8c435
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr2/rle.csv	f00216c040f4d44dd73d497a14c50412
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr7/count.csv	60d8995e8fe4488743b401db80f1f860
+results/healr/stats/LL_RS7_G4_1/A.halleri/chr7/rle.csv	0fde38f1c53c0918f6eddbd65d311abc
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr8/count.csv	d71130a0670558e423dfd9c556af036f
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr8/rle.csv	b1e329b5d91bf87b6a18711bbebdcde6
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr3/count.csv	732b2d17b1263f8a92c032a49943b857
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr3/rle.csv	1244b52cd0afaf5a02ece971f88b66af
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr1/count.csv	2f8fc1305c2556b7953ed8e0871da0ea
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr1/rle.csv	da229ada7c6d9d90365014c48bc514f8
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr4/count.csv	61347800e062bb2a6f47aaeb1e6dcb8b
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr4/rle.csv	fea614cc5e768f25aa767e997aeda2cc
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr6/count.csv	73d39ed6757948dcddf463acf26be8f9
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr6/rle.csv	653a5cecb6d21c6fcedebcad0b9e90b4
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr5/count.csv	b101de6f150a48b64ca79d1fd5bf8560
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr5/rle.csv	122b8d309a0f977b1aca61f487bf62ce
+results/healr/stats/LL_RS7_G4_1/A.lyrata/total_A.lyrata.csv	fc6a5e7e8b0303a38e94478a397ef8a6
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr2/count.csv	04ca252f0c8ae181555a1b0b4e99e30f
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr2/rle.csv	f8d1ff841a1505d940460f9343bf79eb
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr7/count.csv	48f246573c8ae18b7527af0f5cc827c6
+results/healr/stats/LL_RS7_G4_1/A.lyrata/chr7/rle.csv	ca01d969fb0525f0e47ca5d230e01867
+results/healr/stats/HM_RS7_G1_1/A.halleri/total_A.halleri.csv	618313157e8a3743bc1d2742eecb81b5
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr8/count.csv	169f055c8d3939bb7da206abf88d6c4e
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr8/rle.csv	81d3cec0cc6574bcf5e2adc4a9341e2e
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr3/count.csv	602abb00316381f862535b7767fb5068
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr3/rle.csv	a8b4c5cee171f4ed3c121d5a0c8090ba
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr1/count.csv	29c6a7b6d6c9aeadbb5cb3ba39df9d4f
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr1/rle.csv	0c1ff0d1c809c0cde55a6c478812dd66
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr4/count.csv	814ead0a55b8e6ddb827ab58e237d124
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr4/rle.csv	d33fd72710fe76982a5c77bbd53a4d07
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr6/count.csv	a2d9ca3696c2ef52db6935d418845d65
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr6/rle.csv	e0e0e1ad5007d4dfcea67698e957f514
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr5/count.csv	3a238b55bb1d59960e421a8547d810cc
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr5/rle.csv	2090c34ab755c26691fb944a3e461278
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr2/count.csv	d2dc50cf017a38004eb3ce4e04a37fe5
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr2/rle.csv	0b36050a07467cb0e58b37b51bbb6c0e
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr7/count.csv	4094cd8fa1f843500ffc43b58f0349ec
+results/healr/stats/HM_RS7_G1_1/A.halleri/chr7/rle.csv	a9966ac683fee14b8c6dd7ec92017beb
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr8/count.csv	d71130a0670558e423dfd9c556af036f
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr8/rle.csv	b1e329b5d91bf87b6a18711bbebdcde6
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr3/count.csv	24b9079fdbe1ae97d9c98c4827b4b7bf
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr3/rle.csv	738acef6488527712a51e08aabaf2390
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr1/count.csv	44b0a5fb8c9168fbf5a70a58bffaf51d
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr1/rle.csv	c7ac2b55d272950b0a307e2ffc941344
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr4/count.csv	8ff46ac5cc699d30b05203187d0c07ce
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr4/rle.csv	5e31198d8b6f618c597379c6fe202a32
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr6/count.csv	12d570989db21384f4970c077b097056
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr6/rle.csv	60a4d3067ad0183f539824d1e0ccd3d8
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr5/count.csv	c06e2ab5b5d23491d924c488fafbee80
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr5/rle.csv	e35526988a1902f316d473f80d54d924
+results/healr/stats/HM_RS7_G1_1/A.lyrata/total_A.lyrata.csv	5881309df6d605e5267f415c309c9e7b
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr2/count.csv	fe079e0256edff5580febde10618d7a1
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr2/rle.csv	d7462699f594c5fb11248b88a7150866
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr7/count.csv	6c2f11ca2c97479ddbbf1b896b69fe68
+results/healr/stats/HM_RS7_G1_1/A.lyrata/chr7/rle.csv	78097f3f3eb5e16ceebb35fddce953fa
+results/healr/stats/HM_RS7_G1_2/A.halleri/total_A.halleri.csv	d151fed45b94f6c073476c63c2200440
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr8/count.csv	e97ee3daa8b501f65553c6c75faa672c
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr8/rle.csv	8af4785f2718b76ec09b6b52cb6f1874
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr3/count.csv	11bf79df1ee4c2adcf08c9b9968a4adb
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr3/rle.csv	f3dbfdd4b3883ff5fcff7d8ebf4b497f
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr1/count.csv	2ada2ae960025512d0adcacf906f6cd0
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr1/rle.csv	dec83072c182966d66df692d377791df
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr4/count.csv	7d75f540b2fcec0871ce72b2fdc8f3a3
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr4/rle.csv	4d8f3e9eed398ff496e1e14f06a36f8e
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr6/count.csv	e46e796fdc95da997e7227e45bc37695
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr6/rle.csv	d99d894273df96581ea5fac13beeff03
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr5/count.csv	0b651b885de0f6e4d5b988fea0a1403b
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr5/rle.csv	fd646efb883381e219bf50c942f54c62
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr2/count.csv	d2dc50cf017a38004eb3ce4e04a37fe5
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr2/rle.csv	0b36050a07467cb0e58b37b51bbb6c0e
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr7/count.csv	245ccbd20c9c9e574879f173e802c303
+results/healr/stats/HM_RS7_G1_2/A.halleri/chr7/rle.csv	46b4646d00d481a85e5c19f93b208e64
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr8/count.csv	fc601353f5d9cc0d0ca1dc0b64c0b425
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr8/rle.csv	1485d41ceb13c9eef9d84beb268a722b
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr3/count.csv	1b648ddde6cb02f4fc856eb9ba10e22a
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr3/rle.csv	8d8469315c523508d621f7be6a0139a5
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr1/count.csv	b79fe4a35ed7f3dd5372c3995355e390
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr1/rle.csv	d4c9d4165372dc28d2412d643999207b
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr4/count.csv	d7e04038b2696b24e16d6504a9a5b2e6
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr4/rle.csv	e76d5d19e4de598994e7491bc5aa64fc
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr6/count.csv	dcfacf21a734a6544a94b8a8ce7af0a0
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr6/rle.csv	90c75d9a55c66ecb660f15dc48ce3db1
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr5/count.csv	0d5e9e6bc2750cadfb0088aad10cca4f
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr5/rle.csv	0994c0eac37503817c175eb388e23e81
+results/healr/stats/HM_RS7_G1_2/A.lyrata/total_A.lyrata.csv	fd858244c0e2d72493d64f6dea3ccc31
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr2/count.csv	bb60ec086d4063d15784ab2644a2af0e
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr2/rle.csv	517387babf1efe35a50dbc7293009a4a
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr7/count.csv	515e12cec9c6f29e11855820424c28c5
+results/healr/stats/HM_RS7_G1_2/A.lyrata/chr7/rle.csv	d24cf49342974168231eec3d62438e1a
+results/healr/stats/LL_RS7_G1_2/A.halleri/total_A.halleri.csv	ad0d5ccc8d97261f90ba61d6093802f9
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr8/count.csv	ee72e573dfa3a5c3169326e30a70ebd2
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr8/rle.csv	a5018362c1787d4e4c311e962e321f89
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr3/count.csv	492cbe3ba0fa556da8132a0eda2da166
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr3/rle.csv	108a9eba031997f69146c6562f42510b
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr1/count.csv	55e4578a8f0d0b30cde0fe91209a0c09
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr1/rle.csv	286eb8a97a739f150b5a8593ff609c59
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr4/count.csv	a3a9d32adfff970ca6f703fdd5d32e68
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr4/rle.csv	921fb706b58748a162c43fcb2646f10d
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr6/count.csv	1b842b773bc50d251c255d1151ef01b5
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr6/rle.csv	9a88bcb3e4a4d63440b4647ad5c2a91d
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr5/count.csv	0b651b885de0f6e4d5b988fea0a1403b
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr5/rle.csv	fd646efb883381e219bf50c942f54c62
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr2/count.csv	9f02c148cc85eaf2c2ceabacba3a559a
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr2/rle.csv	3df04470ae4120d6b76d87b5bad40733
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr7/count.csv	4094cd8fa1f843500ffc43b58f0349ec
+results/healr/stats/LL_RS7_G1_2/A.halleri/chr7/rle.csv	a9966ac683fee14b8c6dd7ec92017beb
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr8/count.csv	92b213de0ee322481fb72b7c97044fb8
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr8/rle.csv	65b1e7b124b0e41fc0f0289d7ad2fded
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr3/count.csv	a33866441f14b887fac49ed58553e1dc
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr3/rle.csv	9074d24b0e2c100b45a0f8ccde32bf34
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr1/count.csv	199dd90e4a40d795519a107d4b25d39e
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr1/rle.csv	1c6b78517497c9604fdee98320c5bf66
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr4/count.csv	e0352ff210ad9efa4c58401467fb52a3
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr4/rle.csv	c313f7ed4363ad5da9fd94036e17d0e8
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr6/count.csv	225b8bb91a70e97ca6d4b5e47040f894
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr6/rle.csv	355ff54da087a34e1b9e1e07615baafa
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr5/count.csv	0d5e9e6bc2750cadfb0088aad10cca4f
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr5/rle.csv	0994c0eac37503817c175eb388e23e81
+results/healr/stats/LL_RS7_G1_2/A.lyrata/total_A.lyrata.csv	9e605b0503da22acb06e0e2576f20a37
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr2/count.csv	dfbbde13dd548f8743a75975e3f26c61
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr2/rle.csv	c85eb41855c6195badb14e31f524fd10
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr7/count.csv	6c2f11ca2c97479ddbbf1b896b69fe68
+results/healr/stats/LL_RS7_G1_2/A.lyrata/chr7/rle.csv	78097f3f3eb5e16ceebb35fddce953fa
+results/healr/stats/LL_RS7_G4_2/A.halleri/total_A.halleri.csv	6b656a1f16a2b64d782eb92c9e624371
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr8/count.csv	169f055c8d3939bb7da206abf88d6c4e
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr8/rle.csv	81d3cec0cc6574bcf5e2adc4a9341e2e
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr3/count.csv	98dde4c761cd2f419773603abbbe324f
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr3/rle.csv	661934e2f9ff96d926488f1cd1b9e6f8
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr1/count.csv	886a82fcbfa30dc5347e66c61176ebb7
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr1/rle.csv	f8de679aa36d216ae0aba8c73d58ae58
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr4/count.csv	fbc21dc73b8a4953d4396761cbb59afc
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr4/rle.csv	da0dead17034c7c7a5a781fe65ebc345
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr6/count.csv	24f429509f205a56251cd835d3a030e6
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr6/rle.csv	1eec8c0ae184d72fdd4cb39c1bf9c3d1
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr5/count.csv	8615385fe36cdb8081e1d82975b46d5f
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr5/rle.csv	ff1bfa6d681a7358075259d89bf254fc
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr2/count.csv	6a800e8dea333a09e1f455def7304574
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr2/rle.csv	97883e3d72ac998794791e6af7e402ca
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr7/count.csv	3bb54addb8ed593b8ef852d833719f5e
+results/healr/stats/LL_RS7_G4_2/A.halleri/chr7/rle.csv	0014d495f753da224f00f431466eeed7
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr8/count.csv	d71130a0670558e423dfd9c556af036f
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr8/rle.csv	b1e329b5d91bf87b6a18711bbebdcde6
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr3/count.csv	b903376dd66adf95ddd67682b1cce17d
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr3/rle.csv	e4700401545cb70aa2d017230e6f024b
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr1/count.csv	7c47765d080cf605f5ecb370b8529c77
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr1/rle.csv	6f31dd3abafc50e915e7b3f99ea95358
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr4/count.csv	fe3ad9a711d1895f7cf6f883cca23260
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr4/rle.csv	389e7674b012e1b307bdcbb6b08e46dc
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr6/count.csv	ac632acbefa233bd3cc9046fb29f59b1
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr6/rle.csv	7ccaa1a4e1bbb1f4f4e97a54553cb538
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr5/count.csv	7002b7832f555205992f6e59a5271b05
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr5/rle.csv	f6260e9bbd17a3bca8261ef596fafd6e
+results/healr/stats/LL_RS7_G4_2/A.lyrata/total_A.lyrata.csv	6fb58b5b12203e8daae3fdb644b36dc7
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr2/count.csv	b2f01691966872a4e38ac393910d1f92
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr2/rle.csv	4c7f91935aa71f9a41e71a8771ee0b01
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr7/count.csv	4dc93f6af7f504ce8e8c0c1dbc980326
+results/healr/stats/LL_RS7_G4_2/A.lyrata/chr7/rle.csv	08a65b12b1bf319e963c7ca2f595ae5f
+results/healr/stats/HM_RS7_G4_2/A.halleri/total_A.halleri.csv	2ba5c81d4e9a46b565db3b5face34844
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr8/count.csv	5d94cc78d0f5f4b84b8182f0d961d608
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr8/rle.csv	8551940639fdd575d391bb7febeb7b09
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr3/count.csv	5eb04ba97dba37f5933ac7aba4a3dc43
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr3/rle.csv	c33304155ae20ca15fd291dab59ee008
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr1/count.csv	d9973c65039c46f3882626e3e316f9e8
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr1/rle.csv	33c39c17935bbfff8743b64ffeaff55f
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr4/count.csv	d6684f1e03fbf0fccea59793c4cc5adb
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr4/rle.csv	3b7445cd09564c3efb7d5c194097194c
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr6/count.csv	bf4ada3b44fc798fdffb29f058628d90
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr6/rle.csv	ec0e80295481c6aa5fdf5a5821c36ff9
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr5/count.csv	2fccfd66423fb56a619db74f43116150
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr5/rle.csv	f3c6dd7b0873304672cb56058acb5eb4
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr2/count.csv	2e42f30100dab467495cb1073598ebcd
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr2/rle.csv	3e53500eff7eee7a92b9aee656af7606
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr7/count.csv	872e3aaada5aebb29d72b76063929c1b
+results/healr/stats/HM_RS7_G4_2/A.halleri/chr7/rle.csv	134cbd083748bd4e3229e563b4578691
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr8/count.csv	be77c9d7c11f3bf035992e31c5e3256a
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr8/rle.csv	585db562bd529597a72e2d4a5d96222e
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr3/count.csv	608cb4a42bf6b571be26528fa57c4916
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr3/rle.csv	914af0f958485ad5e55787bcc9327ede
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr1/count.csv	28c6e2866a59e2db33c8ae2554786908
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr1/rle.csv	416615368847418dd7f61b5597be3443
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr4/count.csv	2624e4df08fc95a4ec9cdb50488f5c54
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr4/rle.csv	922bb103b1bcbd52e388d76ec9eeb0aa
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr6/count.csv	94f46f85df56d67d36f06ae3e3ca5130
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr6/rle.csv	9408b2f9d4d26e5d5aed40c3e26a36ea
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr5/count.csv	d0ab96ab157b160632d88d004d20d145
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr5/rle.csv	c137e9900b9bf4cbdbb00d6f1b0571d1
+results/healr/stats/HM_RS7_G4_2/A.lyrata/total_A.lyrata.csv	756561542c3e1cbee1b6db1c1b22f1ab
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr2/count.csv	fc10e6a1d93f13239942162de2ba5173
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr2/rle.csv	bd77ac8b4baf793627b4f76d6a4304e2
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr7/count.csv	eddcb0bbbc475de3868423e11e6f6ee6
+results/healr/stats/HM_RS7_G4_2/A.lyrata/chr7/rle.csv	bd8a3ba3f291fcc8447a18e43ae09530
+results/healr/stats/LL_RS7_G4_3/A.halleri/total_A.halleri.csv	8974d053f77cc479c3973b7e114613f2
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr8/count.csv	18b358686a73bd4b9b0dbf2dbc98d6af
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr8/rle.csv	352f24f0edab8cc1131286d4767b2234
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr3/count.csv	1b896d64ca67d1151543c85093452d5e
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr3/rle.csv	6103e8e6ff0534f8c3c0bd896757c284
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr1/count.csv	94b06c9e48be31001ebc3d6c163ebd2e
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr1/rle.csv	3dda7a4564d69a1e8e20686ac1b6d9b4
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr4/count.csv	687c08cd410bf175f4baea035ccef91e
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr4/rle.csv	f5a31c01197dd9548ea5ba66ca37d53c
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr6/count.csv	10be1ddf39d4ad6055db73ae3c64a13c
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr6/rle.csv	8170d6e33017096ef8c19b18a9a9e814
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr5/count.csv	0801f13bb0743ea94638a0d29c1b2132
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr5/rle.csv	9ace7d2750ee2b7ce955b3ec319ac8d9
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr2/count.csv	2bda112fdea465653a0ad5b9eddc8ad8
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr2/rle.csv	07d917921dfcaa327a60f3ef0114dea9
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr7/count.csv	b1f223921554065b35e59f395f87082e
+results/healr/stats/LL_RS7_G4_3/A.halleri/chr7/rle.csv	839423fa8d5413c46ad805b6ad383a3f
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr8/count.csv	d71130a0670558e423dfd9c556af036f
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr8/rle.csv	b1e329b5d91bf87b6a18711bbebdcde6
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr3/count.csv	0fe1940a1767ea1533b9b46ee36e6b82
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr3/rle.csv	ea7e91403d02092bf8ef1bb9b33a70b3
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr1/count.csv	88181043c3754d0d6cef80741ceb03b1
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr1/rle.csv	7f03db67aac8bd25a90ac39cc4285304
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr4/count.csv	51d25c83e0d823f165a4473a3e35d20f
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr4/rle.csv	0630c75ea4ace2d29ebc74764329b49d
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr6/count.csv	55b5e0e5d77f0a823e1b6e4bdd0adec7
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr6/rle.csv	c4f7dee38969c48136a7d939094a7afe
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr5/count.csv	872d6faa3be52d054fe07683dc9ddd18
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr5/rle.csv	ab87631500fb21fac8739f1b553d1d39
+results/healr/stats/LL_RS7_G4_3/A.lyrata/total_A.lyrata.csv	85dcc78d896f7334ac987820fe1f2634
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr2/count.csv	2ad881fa1569f990b4544f952d005e6b
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr2/rle.csv	5672fc3350e65e33bc228a15ec2793e5
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr7/count.csv	35ecb04e4e5c94390fd6b897a62319cc
+results/healr/stats/LL_RS7_G4_3/A.lyrata/chr7/rle.csv	6ae5a34de072a113b5a54b67cc22f7dd
+
+results/MultiQC/multiqc_report.html	217c510771035d7d9c61842a109c223a
+results/eagle_rc/HM_RS7_G4_3/HM_RS7_G4_3_classified_A.halleri.unk.bam	0ec1ab49a11545c6b301a59bdf2ba184
+results/eagle_rc/HM_RS7_G4_3/HM_RS7_G4_3_classified_A.lyrata.ref.bam	eb6636775c344ad346e581c7644a69fc
+results/eagle_rc/HM_RS7_G4_3/HM_RS7_G4_3_classified_A.lyrata.unk.bam	91505a73f23f1cbdf0c2d6de7f9e65a0
+results/eagle_rc/HM_RS7_G4_3/HM_RS7_G4_3_classified_A.halleri.ref.bam	9df9f7276107f4a8fa29086886d1a221
+results/eagle_rc/HM_RS7_G4_1/HM_RS7_G4_1_classified_A.lyrata.unk.bam	9df9b5d994993750f0360d28f06d063e
+results/eagle_rc/HM_RS7_G4_1/HM_RS7_G4_1_classified_A.halleri.ref.bam	b3717a6a602e5a5838e5b0522056547f
+results/eagle_rc/HM_RS7_G4_1/HM_RS7_G4_1_classified_A.halleri.unk.bam	5ea8c26ae9be7e5ed39a05db1cefdd8f
+results/eagle_rc/HM_RS7_G4_1/HM_RS7_G4_1_classified_A.lyrata.ref.bam	c5524f22231037b6607f300a330141f7
+results/eagle_rc/LL_RS7_G1_1/LL_RS7_G1_1_classified_A.lyrata.unk.bam	ffc161963e8736985870e8b72d25a1bb
+results/eagle_rc/LL_RS7_G1_1/LL_RS7_G1_1_classified_A.halleri.ref.bam	6897aeccdafeae58d5aee5835a6737d7
+results/eagle_rc/LL_RS7_G1_1/LL_RS7_G1_1_classified_A.halleri.unk.bam	38f23b001d69837f8643762874c089ad
+results/eagle_rc/LL_RS7_G1_1/LL_RS7_G1_1_classified_A.lyrata.ref.bam	e4ff5594e27cff71a60c3df01ff3d1d6
+results/eagle_rc/LL_RS7_G1_3/LL_RS7_G1_3_classified_A.halleri.ref.bam	73aef24e3bbbb2f0d46633dfce944d7f
+results/eagle_rc/LL_RS7_G1_3/LL_RS7_G1_3_classified_A.halleri.unk.bam	af911805e585a1af9bc199841d4b5cca
+results/eagle_rc/LL_RS7_G1_3/LL_RS7_G1_3_classified_A.lyrata.ref.bam	6b13773e643b64f2cccea015d6f2c629
+results/eagle_rc/LL_RS7_G1_3/LL_RS7_G1_3_classified_A.lyrata.unk.bam	e67167b403db038e3f0010310cc57d8b
+results/eagle_rc/HM_RS7_G1_3/HM_RS7_G1_3_classified_A.halleri.unk.bam	6eea1d23361996ef71258b31bf6e7cec
+results/eagle_rc/HM_RS7_G1_3/HM_RS7_G1_3_classified_A.lyrata.unk.bam	2ed31ed68e4c86eef4da3e581ab4bee3
+results/eagle_rc/HM_RS7_G1_3/HM_RS7_G1_3_classified_A.halleri.ref.bam	959b35b490a387c47999e5efda182d49
+results/eagle_rc/HM_RS7_G1_3/HM_RS7_G1_3_classified_A.lyrata.ref.bam	a7378189e4db4a8ffc91f6e6b02344ed
+results/eagle_rc/LL_RS7_G4_1/LL_RS7_G4_1_classified_A.lyrata.unk.bam	6c721aec3abe1dfb2a20b95cb0a7904f
+results/eagle_rc/LL_RS7_G4_1/LL_RS7_G4_1_classified_A.halleri.ref.bam	95696a7e43fb9fd0038e02c5aa2c4b53
+results/eagle_rc/LL_RS7_G4_1/LL_RS7_G4_1_classified_A.halleri.unk.bam	52b34bbafe5f40212027e2fa355987ba
+results/eagle_rc/LL_RS7_G4_1/LL_RS7_G4_1_classified_A.lyrata.ref.bam	eeb3a1f99141939b6d42fd93a5c34c48
+results/eagle_rc/HM_RS7_G1_1/HM_RS7_G1_1_classified_A.halleri.ref.bam	ec316ed9c2e2be46789f0093288f5fca
+results/eagle_rc/HM_RS7_G1_1/HM_RS7_G1_1_classified_A.lyrata.unk.bam	3a1dba1287a943db4bd10b870dc367ab
+results/eagle_rc/HM_RS7_G1_1/HM_RS7_G1_1_classified_A.lyrata.ref.bam	075b9af576760ebaf11babc4abdd91f8
+results/eagle_rc/HM_RS7_G1_1/HM_RS7_G1_1_classified_A.halleri.unk.bam	c14dc649577dd47a5a4b1ba2f000f221
+results/eagle_rc/HM_RS7_G1_2/HM_RS7_G1_2_classified_A.lyrata.unk.bam	ba26c52cd62692dbcfb76fb7d2632e15
+results/eagle_rc/HM_RS7_G1_2/HM_RS7_G1_2_classified_A.halleri.ref.bam	638c9bb478387a78bd7c64c867d6c281
+results/eagle_rc/HM_RS7_G1_2/HM_RS7_G1_2_classified_A.lyrata.ref.bam	5b7be3615e8dac30df080e504012f749
+results/eagle_rc/HM_RS7_G1_2/HM_RS7_G1_2_classified_A.halleri.unk.bam	e45804bb514be6c5ea54de29b9b7ab26
+results/eagle_rc/LL_RS7_G1_2/LL_RS7_G1_2_classified_A.lyrata.unk.bam	a2082691047d9f526f8ece9400b9caa3
+results/eagle_rc/LL_RS7_G1_2/LL_RS7_G1_2_classified_A.halleri.unk.bam	97491da758126adc271327a2d41f7d0a
+results/eagle_rc/LL_RS7_G1_2/LL_RS7_G1_2_classified_A.halleri.ref.bam	b87e43ae027f77f094291fa9e2647063
+results/eagle_rc/LL_RS7_G1_2/LL_RS7_G1_2_classified_A.lyrata.ref.bam	5a7a80198245e0d88036b32457ee112e
+results/eagle_rc/LL_RS7_G4_2/LL_RS7_G4_2_classified_A.halleri.ref.bam	c330a177ab1b9b6f5d5c19713334cbd1
+results/eagle_rc/LL_RS7_G4_2/LL_RS7_G4_2_classified_A.lyrata.ref.bam	a74c36759c3f501b7c0ebbe369e1aa87
+results/eagle_rc/LL_RS7_G4_2/LL_RS7_G4_2_classified_A.halleri.unk.bam	0160a32e3a368ab37603e95c124baf00
+results/eagle_rc/LL_RS7_G4_2/LL_RS7_G4_2_classified_A.lyrata.unk.bam	37a37fec0017f304ad7fee7e805f4aaa
+results/eagle_rc/HM_RS7_G4_2/HM_RS7_G4_2_classified_A.halleri.ref.bam	4dee2c981ffae00f307c23e68a4f7e94
+results/eagle_rc/HM_RS7_G4_2/HM_RS7_G4_2_classified_A.lyrata.ref.bam	015dc5c091802f73170837f694c7a8ab
+results/eagle_rc/HM_RS7_G4_2/HM_RS7_G4_2_classified_A.halleri.unk.bam	81a2c0b2504b45e2bc6800ddcae88075
+results/eagle_rc/HM_RS7_G4_2/HM_RS7_G4_2_classified_A.lyrata.unk.bam	27d9e2b3bb10175b9daa8ad29feeb6c9
+results/eagle_rc/LL_RS7_G4_3/LL_RS7_G4_3_classified_A.halleri.unk.bam	2f80512489c98cf38eb0c9fc913a3aae
+results/eagle_rc/LL_RS7_G4_3/LL_RS7_G4_3_classified_A.lyrata.ref.bam	bd055f037afcdec6093d50ca935e9942
+results/eagle_rc/LL_RS7_G4_3/LL_RS7_G4_3_classified_A.lyrata.unk.bam	711e7d41e33f587521a469c167b7d84b
+results/eagle_rc/LL_RS7_G4_3/LL_RS7_G4_3_classified_A.halleri.ref.bam	5c50f5cd09b6420e16e761d8d2cee61b
+
+results/genespace/run_dir/bed/A.halleri.bed	ba50f485a6763666e5e9890dd2c55644
+results/genespace/run_dir/bed/A.lyrata.bed	a1f246718ff0c0916078e21f22aa7d44
+results/genespace/run_dir/peptide/A.halleri.fa	5d461a822418c7d0e8e3fe9a81cc667b
+results/genespace/run_dir/peptide/A.lyrata.fa	6138243fe67ee9b2ec096b102d4e69c2
+results/genespace/run_dir/results/syntenicBlock_coordinates.csv	1a0919e1aeec061324e78e5601fb89b5
+results/genespace/run_dir/results/syntenicRegion_coordinates.csv	60cb308a7640d1179c3efb3824c02da6
+
+
+***************
+* PERFORMANCE *
+***************
+
+
+Run time (last snakemake call, until this report): 32:07:30
+
+Per rule: number of jobs, wall time (total and longest job), CPU time (total) and peak memory.
+rule                                           jobs   wall_total     wall_max    cpu_total    peak_mem_MB
+bwa_mem2                                         24     16:24:09      1:08:24    713:19:06          34852
+bwa_mem2_index                                    2      0:02:08      0:01:07      0:01:29           4328
+change_classified_bam_filenames                  12      0:00:01      0:00:00      0:00:10             69
+compute_mappability                               2      0:07:11      0:03:48      0:05:23           1196
+count_gc                                          2      0:00:06      0:00:03      0:00:05              7
+define_bins                                       2      0:00:04      0:00:02      0:00:01              7
+download_MCScanX                                  1      0:00:13      0:00:13      0:00:04            153
+fastp_pe                                         12      0:53:04      0:05:48      6:27:00           1307
+healr_analysis                                    1      0:35:48      0:35:48     10:09:37          77939
+install_MCScanX                                   1      0:00:32      0:00:32      0:00:08            120
+install_eagle                                     1      0:02:03      0:02:03      0:00:05            104
+make_healr_polyploid_input_dir                   12      0:00:01      0:00:00      0:00:08             76
+make_read_classification_script                  12      0:00:01      0:00:00      0:00:10             69
+multiqc_dir                                       1      0:01:05      0:01:05      0:00:03            150
+parse_genespace_input                             1      0:06:11      0:06:11      0:04:21           3258
+qualimap                                         12      1:28:20      0:09:47      6:29:17          18760
+read_classification                              12     65:54:24      7:00:17     59:44:30         112623
+rename_assemblies                                 2      0:00:03      0:00:02      0:00:01            104
+restore_chromosome_names_classified_bams         12      0:22:54      0:02:54      0:04:54             54
+run_genespace                                     1      0:09:22      0:09:22      0:21:37           3640
+sort_ref_bams                                    12      0:46:11      0:04:26      4:05:07          51233
