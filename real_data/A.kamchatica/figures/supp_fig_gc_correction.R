@@ -7,7 +7,7 @@ library(healr)
 need <- function(k) { v <- Sys.getenv(k); if (v == "") stop(k, " is not set: run 'set -a; source config.sh; set +a' first"); v }
 
 #### Read in data
-dna_raw <- read_heal_list(file.path(need("AKAM_DIR"), "rs7/HEAL_dna/results/healr/healr_list"))
+dna_raw <- read_heal_list(file.path(need("AKAM_DIR"), "rs7/HEAL_dna/10kb/healr/healr_list"))
 
 #### Supplementary Figure 4: GC correction plot
 sup_fig_filt <- filter_bins(dna_raw, gc_threshold = 2.5)

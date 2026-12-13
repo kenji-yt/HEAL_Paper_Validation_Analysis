@@ -33,7 +33,7 @@ THREADS  <- if (length(args) >= 4) as.integer(args[4]) else 10
 MIN_BINS <- 5
 
 RUNS <- list(
-  DNA  = list(comp = "rs7/HEAL_dna/results",         frag = "frag/dna_HEAL/results"),
+  DNA  = list(comp = "rs7/HEAL_dna/10kb",         frag = "frag/dna_HEAL/results"),
   WGBS = list(comp = "rs7/HEAL_wgbs/results_run_1",  frag = "frag/wgbs_HEAL/results"))
 # GENESPACE output of the same assemblies (both data types share one per reference set)
 GS <- list(comp = "rs7/HEAL_dna/results/genespace/run_dir", frag = "frag/dna_HEAL/results/genespace/run_dir")

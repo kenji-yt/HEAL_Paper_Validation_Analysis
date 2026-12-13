@@ -18,7 +18,7 @@ GENESPACE <- file.path(AKAM, "rs7/HEAL_dna/results/genespace/run_dir")
 #######################
 
 #### Read in data
-dna_raw <- read_heal_list(file.path(AKAM, "rs7/HEAL_dna/results/healr/healr_list"))
+dna_raw <- read_heal_list(file.path(AKAM, "rs7/HEAL_dna/10kb/healr/healr_list"))
 wgbs_raw <- read_heal_list(file.path(AKAM, "rs7/HEAL_wgbs/results_run_1/healr/healr_list"))
 
 #### Filtering

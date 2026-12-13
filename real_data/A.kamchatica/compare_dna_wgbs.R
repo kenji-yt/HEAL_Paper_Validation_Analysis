@@ -25,7 +25,7 @@ suppressPackageStartupMessages({ library(healr); library(data.table) })
 # ============================== CONFIG ==============================
 need <- function(k) { v <- Sys.getenv(k); if (v == "") stop(k, " is not set: run 'set -a; source config.sh; set +a' first"); v }
 AKAM      <- need("AKAM_DIR")
-DNA_LIST  <- file.path(AKAM, "rs7/HEAL_dna/results/healr/healr_list")
+DNA_LIST  <- file.path(AKAM, "rs7/HEAL_dna/10kb/healr/healr_list")
 WGBS_LIST <- file.path(AKAM, "rs7/HEAL_wgbs/results_run_1/healr/healr_list")
 GENESPACE <- file.path(AKAM, "rs7/HEAL_dna/results/genespace/run_dir")
 OUT_DIR   <- file.path(need("OUT_DIR"), "A.kamchatica/dna_vs_wgbs")
