@@ -1,4 +1,5 @@
 # Assumes the working directory is 'HEAL_Paper_Validation_Analysis' 
+# healr 1.1.0. Figure numbers in the comments are those of the first submission: update with the final manuscript.
 
 #################
 # Load Packages #
@@ -34,7 +35,7 @@ correct_gc(wheat_filt, n_windows = 10, loess_span = 1,
 ## Specifying to output the DNAcopy results (full_output = TRUE)
 
 # Get CN with manual scale 
-cn_manual <- get_copy_number(wheat_filt, n_threads = nThreads, 
+cn_manual <- get_cn(wheat_filt, n_threads = nThreads, 
                              manual_scale = c(0.5, 1.25, 2, 2.75, 3.5))
 
 # Remove short spans
@@ -45,7 +46,7 @@ short_span_corrected <- remove_short_spans(cn_manual, max_length = 5)
 ######################
 
 # Get alignment
-aln_wheat <- get_heal_alignment(short_span_corrected,
+aln_wheat <- get_heal_aln(short_span_corrected,
                                 genespace_dir = "data/Wheat/syntenicHits/",
                                 n_threads = nThreads)
 
@@ -74,7 +75,7 @@ for(i in 1:length(entries)){
 ##########################################
 
 # Get copy number with normal scale for comparison
-cn_default <- get_copy_number(short_span_corrected, 
+cn_default <- get_cn(short_span_corrected, 
                          n_threads = nThreads, full_output = T)
 
 
@@ -112,9 +113,16 @@ plot_bins(short_span_corrected, plot_cn = TRUE, ylim_max = 4.5,
 #    Plot Riparian    #
 #######################
 
+# The regions file uses the reference names (chromosome1-7): rename them as above, in a temporary copy
+stopifnot(all(a_replace == paste0("chromosome", 1:7)), all(d_replace == paste0("chromosome", 1:7)))
+regions <- data.table::fread("data/Wheat/syntenicRegions/syntenicRegion_coordinates.csv", quote = "\"")
+for (col in c("chr1", "chr2")) regions[[col]] <- entries[match(regions[[col]], a_replace)]
+regions_dir <- file.path(tempdir(), "syntenicRegions"); dir.create(regions_dir, showWarnings = FALSE)
+data.table::fwrite(regions, file.path(regions_dir, "syntenicRegion_coordinates.csv"))
+
 ########## Figure 4.A & Supplementary Figures 8.A & 9.A ###########
 plot_riparian(alignment = aln_wheat, heal_list = short_span_corrected,
-              genespace_dir = "data/Wheat/syntenicRegions/",
+              genespace_dir = regions_dir,
               theme="dark", legend_text_size = 13, 
               title_size = 20, width = 20, height = 10,
               output_dir = "wheat_riparian_figures", device_vector = "png")
