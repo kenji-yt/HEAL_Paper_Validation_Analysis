@@ -12,7 +12,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) < 2) stop("usage: fig_cost.R <benchmarks_all.tsv> <out prefix>")
 script_dir <- dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)))
-source(file.path(script_dir, "fig_common.R"))
+source(file.path(script_dir, "..", "simulations", "figures", "fig_common.R"))
 bench <- args[1]; out <- args[2]
 dir.create(dirname(out), showWarnings = FALSE, recursive = TRUE)
 
