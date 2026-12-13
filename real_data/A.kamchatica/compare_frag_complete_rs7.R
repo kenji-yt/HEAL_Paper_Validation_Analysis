@@ -37,7 +37,7 @@ RUNS <- list(
   WGBS = list(comp = "rs7/HEAL_wgbs/results_run_1",  frag = "frag/wgbs_HEAL/results"))
 # GENESPACE output of the same assemblies (both data types share one per reference set)
 GS <- list(comp = "rs7/HEAL_dna/results/genespace/run_dir", frag = "frag/dna_HEAL/results/genespace/run_dir")
-# Processing of the complete (reference) run: defaults for standard DNA, GC-corrected for bisulfite (as in Figure 3)
+# Processing of the complete (reference) run: defaults for standard DNA, GC-corrected for bisulfite (as in Figure 4)
 COMP_GC <- c(DNA = FALSE, WGBS = TRUE)
 # ====================================================================
 

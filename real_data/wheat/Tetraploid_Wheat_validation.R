@@ -1,5 +1,5 @@
 # Assumes the working directory is 'HEAL_Paper_Validation_Analysis' 
-# healr 1.1.0. Figure numbers in the comments are those of the first submission: update with the final manuscript.
+# healr 1.1.0. Figure numbers are those of the second revision.
 
 #################
 # Load Packages #
@@ -83,28 +83,28 @@ cn_default <- get_cn(short_span_corrected,
 #    Plot Copy Number   #
 #########################
 
-########## Supplementary Figure 4 ###########
+########## Supplementary Figure 12 ###########
 
 plot_bins(cn_default, plot_cn = TRUE, ylim_max = 4.5,
-          output_dir = "Supp_figure_4", add_DNAcopy = T,
+          output_dir = "supp_fig_12", add_DNAcopy = T,
           view_sample = "sample_H", specific_chr = "Group 2",
           color_map = c("darkred", "darkgreen"), n_threads = nThreads)
 
 plot_bins(cn_default, plot_cn = TRUE, ylim_max = 4.5,
-          output_dir = "Supp_figure_4", add_DNAcopy = T,
+          output_dir = "supp_fig_12", add_DNAcopy = T,
           view_sample = "sample_J", specific_chr = "Group 3",
           color_map = c("darkred", "darkgreen"), n_threads = nThreads)
 
 
-########## Supplementary Figure 5 ###########
+########## Supplementary Figure 13 ###########
 
 plot_bins(short_span_corrected, plot_cn = TRUE, ylim_max = 4.5,
-          output_dir = "Supp_figure_5",
+          output_dir = "supp_fig_13",
           view_sample = "sample_H", specific_chr = "Group 2",
           color_map = c("darkred", "darkgreen"), n_threads = nThreads)
 
 plot_bins(short_span_corrected, plot_cn = TRUE, ylim_max = 4.5,
-          output_dir = "Supp_figure_5",
+          output_dir = "supp_fig_13",
           view_sample = "sample_J", specific_chr = "Group 3",
           color_map = c("darkred", "darkgreen"), n_threads = nThreads)
 
@@ -120,9 +120,9 @@ for (col in c("chr1", "chr2")) regions[[col]] <- entries[match(regions[[col]], a
 regions_dir <- file.path(tempdir(), "syntenicRegions"); dir.create(regions_dir, showWarnings = FALSE)
 data.table::fwrite(regions, file.path(regions_dir, "syntenicRegion_coordinates.csv"))
 
-########## Figure 4.A & Supplementary Figures 8.A & 9.A ###########
+########## Figure 5 A (sample H), Supplementary Figures 19 A and 20 A (samples I and J) ###########
 plot_riparian(alignment = aln_wheat, heal_list = short_span_corrected,
               genespace_dir = regions_dir,
               theme="dark", legend_text_size = 13, 
               title_size = 20, width = 20, height = 10,
-              output_dir = "wheat_riparian_figures", device_vector = "png")
+              output_dir = "figure5_A_supp_fig_19_20_A", device_vector = "png")

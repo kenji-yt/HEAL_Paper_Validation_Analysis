@@ -1,5 +1,5 @@
 # Assumes the working directory is 'HEAL_Paper_Validation_Analysis'
-# healr 1.1.0. Figure numbers in the comments are those of the first submission: update with the final manuscript.
+# healr 1.1.0. Figure numbers are those of the second revision.
 
 #################
 # Load Packages #
@@ -45,12 +45,12 @@ final_list <- wa
 filt_aled <- filter_bins(final_list, count_threshold = 1,
                          mappability_threshold = 0.98, gc_threshold = 1.5)
 
-########## Supplementary Figure 2 ###########
+########## GC correction (plots not shown in the manuscript) ###########
 # GC correction
-dir.create("Supp_figure_2")
+dir.create("gc_correction")
 gc_corrected <- correct_gc(filt_aled, local_normalize = TRUE, n_windows = 10,
                            loess_span = 1, pch = 16, alpha = 0.3, cex = 0.6,
-                           output_dir = "Supp_figure_2", device = "pdf")
+                           output_dir = "gc_correction", device = "pdf")
 
 
 ######################################
@@ -74,10 +74,10 @@ count_thal <- cn_aled$A.thaliana$bins$NAT_X_SYN_004[cn_aled$A.thaliana$bins$chr=
 pos_are <- cn_aled$A.arenosa$bins$start[cn_aled$A.arenosa$bins$chr=="6"]
 pos_thal <- cn_aled$A.thaliana$bins$start[cn_aled$A.thaliana$bins$chr=="1"]
 
-########## Supplementary Figure 3 ###########
+########## Supplementary Figure 10 ###########
 
-dir.create("Supp_figure_3")
-pdf("Supp_figure_3/local_vs_global_median.pdf", width = 10, height = 5)
+dir.create("supp_fig_10")
+pdf("supp_fig_10/local_vs_global_median.pdf", width = 10, height = 5)
 par(mfrow=c(1,2))
 plot(pos_thal, count_thal, ylim=c(0,6000), pch=16, main="A.thaliana Subgenome Chromosome 1", ylab="Counts", xlab = "Position (bp)")
 abline(h=medians$NAT_X_SYN_004$A.arenosa, col='red', lwd=1.5)
@@ -104,12 +104,12 @@ wa <- remove_short_spans(cn_aled, max_length = 5)
 #     Plot all bins     #
 #########################
 
-########## Figure 2. B. ###########
+########## Figure 3 B ###########
 # Plot all bins
-dir.create("figure2")
+dir.create("figure3_B")
 plot_all_bins(heal_list = wa, plot_cn = T, method = "local", sample_name_size = 4,
               view_samples =c("NAT_X_SYN_004", "NAT_X_SYN_051","NAT_X_SYN_042","NAT_X_SYN_054", "NAT_X_SYN_044"),
               color_map = c("red2", "blue2"),
               add_bins = T, bin_point_size = 1.3, bin_point_alpha = 0.1,
-              output_dir = "figure2", width = 10, height = 8,
+              output_dir = "figure3_B", width = 10, height = 8,
               device = "png")

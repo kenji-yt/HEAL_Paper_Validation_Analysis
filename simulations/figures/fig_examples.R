@@ -1,7 +1,7 @@
 # Examples from single simulated runs (10 kb bins, count filter off):
 #   Supplementary Figure 9   global and local medians of read counts with unequal references (D 0.04, bisulfite,
 #                            references at d 0.009 and 0.02), exchange-free 10X sample, chromosome 1
-#   Supplementary Figure 10  copy numbers before and after a manual scale (D 0.02, standard DNA, references at d 0.009)
+#   Supplementary Figure 11  copy numbers before and after a manual scale (D 0.02, standard DNA, references at d 0.009)
 # Run from the repository root with healr 1.1.0, after loading the paths:
 #   set -a; source config.sh; set +a; Rscript simulations/figures/fig_examples.R
 
@@ -37,13 +37,13 @@ plot.new(); legend("center", legend = c("Global median", "Local median"), pt.bg 
                    pch = 21, pt.cex = 2, bty = "n")
 dev.off()
 
-#### Supplementary Figure 10
+#### Supplementary Figure 11
 filt_man <- filter_bins(run_list("D020_DNA_H_d009_L_d009"), count_threshold = F)
 cn_man <- get_cn(filt_man, full_output = T)
 cn_man_man <- get_cn(filt_man, manual_scale = c(0.7, 1.3, 2, 2.7, 3.3), full_output = T)
 
 plot_bins(cn_man, view_sample = "D020_KM1_10x", plot_cn = T, ylim_max = 5,
-          add_DNAcopy = T, specific_chr = "chr4", output_dir = file.path(OUT, "supp_fig_10/before_manual"), device = "svg")
+          add_DNAcopy = T, specific_chr = "chr4", output_dir = file.path(OUT, "supp_fig_11/before_manual"), device = "svg")
 plot_bins(cn_man_man, view_sample = "D020_KM1_10x",
           specific_chr = c("chr4"), plot_cn = T, ylim_max = 5,
-          add_DNAcopy = F, output_dir = file.path(OUT, "supp_fig_10/after_manual"), device = "svg")
+          add_DNAcopy = F, output_dir = file.path(OUT, "supp_fig_11/after_manual"), device = "svg")
