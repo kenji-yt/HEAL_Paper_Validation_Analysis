@@ -1,0 +1,159 @@
+**************
+*    HEAL    *
+**************
+
+
+Reproducibility report for HEAL.
+Run date & time: 2026-12-13 01:44:52
+
+
+********************
+*    Parameters    *
+********************
+
+
+Number of allocated cores: 16
+Input directory: ../DNA
+Bin size: 1000
+Filtering parameters: Default
+Soft clipping: False
+
+
+********************
+* Operating System *
+********************
+
+
+Operating System: Ubuntu
+Version: 24.04.5 LTS (Noble Numbat)
+
+
+**************
+* INPUT DATA *
+**************
+
+
+Linux md5sum checksums for the input files
+polyploids
+test_sample
+../DNA/polyploids/test_sample/chr1_R2.fastq.gz	48cbec476991ba58ff865bf0243fa7b4
+../DNA/polyploids/test_sample/chr1_R1.fastq.gz	c4f73a4af53e2c2e779d08b1dbcfe4aa
+progenitors
+A.halleri
+../DNA/progenitors/A.halleri/chr1.fa	c8d1d83b58c12f8fe64214f0c74fd421
+../DNA/progenitors/A.halleri/chr1.fa.fai	503d5ed34d9f1db8bb1536609c24bdd7
+../DNA/progenitors/A.halleri/chr1.gff3	bc7edf81631792ac850417641e0f803e
+../DNA/progenitors/A.halleri/chr1.fa.index	8e010d3adc442d3846dc4b023cdca0eb
+A.lyrata
+../DNA/progenitors/A.lyrata/chr1.fa	a208dcef56c2a210bf039bab130bf4ea
+../DNA/progenitors/A.lyrata/chr1.fa.fai	36106b9c9fba3402017adb4a9aae00a6
+../DNA/progenitors/A.lyrata/chr1.gff3	a7d972a7da106af87eae3f7a16f0a58f
+../DNA/progenitors/A.lyrata/chr1.fa.index	ef5e107667ab7530ddcc3da6e52edfb4
+Linux md5sum checksums for the input files
+A.halleri
+../DNA/progenitors/A.halleri/chr1.fa	c8d1d83b58c12f8fe64214f0c74fd421
+../DNA/progenitors/A.halleri/chr1.fa.fai	503d5ed34d9f1db8bb1536609c24bdd7
+../DNA/progenitors/A.halleri/chr1.gff3	bc7edf81631792ac850417641e0f803e
+../DNA/progenitors/A.halleri/chr1.fa.index	8e010d3adc442d3846dc4b023cdca0eb
+A.lyrata
+../DNA/progenitors/A.lyrata/chr1.fa	a208dcef56c2a210bf039bab130bf4ea
+../DNA/progenitors/A.lyrata/chr1.fa.fai	36106b9c9fba3402017adb4a9aae00a6
+../DNA/progenitors/A.lyrata/chr1.gff3	a7d972a7da106af87eae3f7a16f0a58f
+../DNA/progenitors/A.lyrata/chr1.fa.index	ef5e107667ab7530ddcc3da6e52edfb4
+
+
+*********
+* TOOLS *
+*********
+
+
+HEAL=1.0.1
+healr=1.0.5
+Tools used to define bins, count GC content and mappability:
+  - bedtools=2.31.1
+  - samtools=1.21
+  - genmap=1.3.0
+  - seqkit=2.10.0
+Tools used for healr:
+  - git
+  - r-base
+  - r-devtools=2.4.5 
+
+snake-EAGLE-RC=1.0.1
+eagle-rc=1.1.3
+General analysis tools used in their snakemake wrappers:
+snakemake wrappers release=3.3.3
+  - MulitQC=1.19
+snakemake wrappers release=4.7.2
+  - star=2.7.11b
+snakemake wrappers release=6.2.0
+  - fastp=0.24.1
+Tool used for sorting bams:
+  - samtools=1.21 
+Tool used for quality assessment of classified bam files:
+  - qualimap=2.2.2
+Tools used to install eagle:
+  - git 
+  - make=4.2.1 
+  - zlib=1.2.13
+  - xz=5.2.4
+  - gcc=16.1.0-1
+  - binutils=2.46.1
+Tools used for hexaploid read classification:
+  - python=3.9
+  - scipy=1.11.3
+  - numpy=1.26.0
+
+snake-GENESPACE=1.0.1
+- GENESPACE=1.2.3
+- MCScanX=No version, last modified on 2026-08-13 17:57:29.757286831
+  - make=4.2.1
+  - gxx=12.2.0-19)=12.2
+  - orthofinder=2.5.5
+  - git
+  - openjdk=17
+  - fastx_toolkit=0.0.14
+  - agat=1.4.0
+  - r-mass=7.3.60.0.1
+  - r-dbscan=1.1
+  - python=3.9
+  - r-devtools=2.4.5
+  - perl=5.32.1
+  - r-ggplot2=3.5.1
+  - r-r.utils=2.12
+  - r-igraph=2.0.3
+  - r-data.table=1.15
+  - bioconductor-biostrings=2.70
+  - r-base=4.3
+  - numpy=1.23
+  - binutils
+  - sed=4.7
+  - bioconductor-rtracklayer=1.62
+  - r-generics=0.1.3
+
+
+
+****************
+* OUTPUT FILES *
+****************
+
+
+Linux md5sum checksums for the output files
+results/healr/stats/.snakemake_timestamp	d41d8cd98f00b204e9800998ecf8427e
+results/healr/stats/test_sample/A.halleri/total_A.halleri.csv	f937aaa2cfe37dd3ab22f0da9256d5bc
+results/healr/stats/test_sample/A.halleri/chr1/count.csv	f07b456640182a77d2db37467e9174b6
+results/healr/stats/test_sample/A.halleri/chr1/rle.csv	b2906d6bf07e8d30203f4c12ce0e3f38
+results/healr/stats/test_sample/A.lyrata/chr1/count.csv	12858dc077aeae5684a70ea5cfae678f
+results/healr/stats/test_sample/A.lyrata/chr1/rle.csv	0872857e44759a57ff262e401fee09ac
+results/healr/stats/test_sample/A.lyrata/total_A.lyrata.csv	62e17c6b7d2a702c72850978ab5fc341
+
+results/MultiQC/multiqc_report.html	20a18270d4ca9def18a85f2252e11b88
+results/eagle_rc/test_sample/test_sample_classified_A.halleri.ref.bam	2361e56a436a6724b029c46955cff6b8
+results/eagle_rc/test_sample/test_sample_classified_A.lyrata.ref.bam	3dbfc2529847b2850cc08d591be8b28c
+
+results/genespace/run_dir/bed/A.halleri.bed	afeccf53dcc0d382a1c579054ef84837
+results/genespace/run_dir/bed/A.lyrata.bed	f5203c5a32c27c1debddd91e7d25afaf
+results/genespace/run_dir/peptide/A.halleri.fa	c1f9d1390c6944e59921c7ade63896ba
+results/genespace/run_dir/peptide/A.lyrata.fa	62e25feda96336bf34cc1236da744307
+results/genespace/run_dir/results/syntenicBlock_coordinates.csv	09c48e849fac69ca9e952c9dc08783b4
+results/genespace/run_dir/results/syntenicRegion_coordinates.csv	252f027e14551e7145f2673f86c11012
