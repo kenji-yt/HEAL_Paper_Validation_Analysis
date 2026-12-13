@@ -4,7 +4,7 @@
 
 
 Reproducibility report for HEAL.
-Run date & time: 2026-12-11 17:01:06
+Run date & time: 2026-12-12 11:52:28
 
 
 ********************
@@ -14,7 +14,7 @@ Run date & time: 2026-12-11 17:01:06
 
 Number of allocated cores: 10
 Input directory: ../data/DNA
-Bin size: 10000
+Bin size: 100000
 Filtering parameters: Default
 Soft clipping: False
 
@@ -159,146 +159,146 @@ snake-GENESPACE=1.1.1
 
 
 Linux md5sum checksums for the output files
-results/healr/stats/NAT_X_SYN_004/A.thaliana/total_A.thaliana.csv	70a0dda511bf2af48c5504943ff2868c
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome5/count.csv	cc72b1a3be176b00328ffbfe40a3af4a
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome5/rle.csv	9294122490a3be3caca788cf8294b2d7
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome2/count.csv	2cfafdd20dcea50e05a3427bcc2ceb32
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome2/rle.csv	35f9520fda2aa49011edd207d76d4242
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome4/count.csv	a9a8b4307019129a3f1fb674a7d17c40
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome4/rle.csv	5a8958bc7f1f1ca53a0fe264571a4712
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome3/count.csv	9c5dcac4b6f00e6adcec8c8f5ff88f3e
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome3/rle.csv	254456df7b957b282f00aeb87b53f3f4
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome1/count.csv	9e4a169ef7087471eb48851256dc1718
-results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome1/rle.csv	884a63847c1338f9831e3b8d17b78e93
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome5/count.csv	29dfbebe0f194c5d353a7ce3e09ba791
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome5/rle.csv	e923eda405e8f1b6f296597e734bf951
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome6/count.csv	835e565cd2f78b3afce32d4b760d3c84
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome6/rle.csv	b48259eaa0594ff1a620f29cfe5f04e4
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome2/count.csv	bd700fc9d595bcb31879b53b1096fc3b
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome2/rle.csv	6fb868e9feaae66212897ac1753045ba
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome7/count.csv	2a26971793669c23bc1f1f8489e7faad
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome7/rle.csv	a826b4aec4f0a40b07d1098100a467b1
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome4/count.csv	287f7c5997e3cc28d082d1cbe23fa871
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome4/rle.csv	27896f08becd532d95d11896819b2c08
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome3/count.csv	a6005f418e9502f366ab1b1f17ce615b
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome3/rle.csv	ef50d5439b9a53899a2f216888fa6bf4
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome1/count.csv	0f0373a71e8f3340ec50954f6f5a94b3
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome1/rle.csv	41f82a8b7f8daa90190db2fb5b849947
-results/healr/stats/NAT_X_SYN_004/A.arenosa/total_A.arenosa.csv	717349f35165718d3fe618684cdde8a0
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome8/count.csv	8370e6e2078a49c00a74e70791739d28
-results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome8/rle.csv	6ee6880fdd210cd84d4873301cb27011
-results/healr/stats/NAT_X_SYN_054/A.thaliana/total_A.thaliana.csv	7b4cd6a5e364421a0f8b5c9268897b9c
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome5/count.csv	fd6b4a5e44b07ece97a29cd01d188439
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome5/rle.csv	d9b627fb94055ec3cc9081363b3aad20
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome2/count.csv	2cfafdd20dcea50e05a3427bcc2ceb32
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome2/rle.csv	35f9520fda2aa49011edd207d76d4242
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome4/count.csv	045a58212a8b2a5580b479c3975709a5
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome4/rle.csv	57a465c73c8708fdfa6e215b67c28ae1
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome3/count.csv	e4c55b35303d9db767c883e94be34dd5
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome3/rle.csv	4ad912c274f0c8472b7f6ee7a8d43edb
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome1/count.csv	3b8b1baebe472296d5fdfabb56c20488
-results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome1/rle.csv	6eda95c9ff30ac2eb11057040a4a1db6
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome5/count.csv	f85d6f63c2c624eb9a56b1a37de2e0e2
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome5/rle.csv	9c38252d80a8e1b926063271edf3e156
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome6/count.csv	efb30789c615d3c586fde67050171b24
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome6/rle.csv	ca027f5735713c5fe5da9a5bb8b9c803
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome2/count.csv	bd700fc9d595bcb31879b53b1096fc3b
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome2/rle.csv	6fb868e9feaae66212897ac1753045ba
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome7/count.csv	792759bd58ec530e6f641655297f310b
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome7/rle.csv	a6b5f9eca3f585526a0d016a4ac381bf
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome4/count.csv	287f7c5997e3cc28d082d1cbe23fa871
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome4/rle.csv	27896f08becd532d95d11896819b2c08
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome3/count.csv	70408fc27b9de15d5fd5f79aa4681ac8
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome3/rle.csv	4666e8dbd6166dce1d448d43ca0c0e2c
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome1/count.csv	06add25f2dc3a8b342a922ccd03b8d50
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome1/rle.csv	e0de1c7fd6d3de6567da078713d605da
-results/healr/stats/NAT_X_SYN_054/A.arenosa/total_A.arenosa.csv	633f0bb0d81090103f0d855116eab32e
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome8/count.csv	96a2600ac80765a2e0797d018eae8a0a
-results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome8/rle.csv	b01f75922f1ed4c331678d4390cadd00
-results/healr/stats/NAT_X_SYN_051/A.thaliana/total_A.thaliana.csv	43d4104a9c0e1311b71a0a9565f02b01
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome5/count.csv	ad24b2f75197c044cfaf7fdf4b3042c1
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome5/rle.csv	2a7a1a69ee31d3dfcd38fe30511c61b4
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome2/count.csv	a3ff233a64250da4ee8d86da1210c3fe
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome2/rle.csv	7d717028240b09e1641c7a457cd0fdb6
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome4/count.csv	46f1bfd24f61d4d642707f5f76cd03b2
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome4/rle.csv	f8a961674e4d3b3c65072b716d900785
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome3/count.csv	0693af0409e505169c06745378e08f59
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome3/rle.csv	c31bfbc06659b1323b44fd752d2e9e23
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome1/count.csv	7d8832b7be18297252974acdf32f79d1
-results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome1/rle.csv	794ab01177774846c79963c48b70022e
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome5/count.csv	e4468422f3dcaf4dc3d65d096caeabbd
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome5/rle.csv	77d3636bb2764b2ed876e8d7bc85bbcc
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome6/count.csv	03ddffb25dccb55be84c3127b9b7323e
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome6/rle.csv	618ae98841d1160c6382a82055ee293d
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome2/count.csv	bd700fc9d595bcb31879b53b1096fc3b
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome2/rle.csv	6fb868e9feaae66212897ac1753045ba
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome7/count.csv	a965d41392252c81ab7a3fa365e8cacb
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome7/rle.csv	9de1233a7d82f0fd4a559e8fd6fda69b
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome4/count.csv	5cf1fd73ec0105302af77cf37c1e4f9a
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome4/rle.csv	103829b089ec4c0866a16969dbd8a67a
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome3/count.csv	81e4dc97809240e9d69ce32761af74d0
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome3/rle.csv	ba68730a90fcad0e7ffe796507182a46
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome1/count.csv	b4e45562b00c0e58e346a49b144a0901
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome1/rle.csv	36072339962633055f3ed9444147afed
-results/healr/stats/NAT_X_SYN_051/A.arenosa/total_A.arenosa.csv	9816d8b83997b35c8a1959d90c0c0108
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome8/count.csv	391fc0eb4325e5c309f9dd2719ed0626
-results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome8/rle.csv	258340100e1058643f454cae47f37f02
-results/healr/stats/NAT_X_SYN_042/A.thaliana/total_A.thaliana.csv	49004320f08ac4eaf9eba875bfaa3ee8
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome5/count.csv	05cde6479beb79d1458b24b4b795d4ce
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome5/rle.csv	d7250f2502fbd38780217e4b20f6667e
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome2/count.csv	c5df40ddd663bd9c0177c192485cb73b
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome2/rle.csv	076091095d9c4be33be5ce2569dbdedf
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome4/count.csv	bf87ebb486b335e36d70f20672a228e2
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome4/rle.csv	c4e6c0f131ed0d181842a6f7d27b3a9c
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome3/count.csv	c3611e6f467d79d81d41bd73e6671499
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome3/rle.csv	f8caf975dc858d8e9eefa88f2157ef10
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome1/count.csv	d1bdfa5aa5525c329478b605fe7372f3
-results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome1/rle.csv	f65d5780fb588f130cdd60f020525515
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome5/count.csv	0d3a46bfc4958e4640346a9f29cc8efc
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome5/rle.csv	028ef788996a92a7be23fa778780dbe0
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome6/count.csv	5ffc766ddbdafa99ddf58791963f50f5
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome6/rle.csv	44f61f76891ee3952168efae41d70846
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome2/count.csv	183c687f186d105ebbc0ad332d8807c5
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome2/rle.csv	b755becb2415b4a6320c386c8bc2ac32
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome7/count.csv	c6ec5d25f696253a76989ccccf4c59cd
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome7/rle.csv	78e88539628ff5154a6c3ccc012be83a
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome4/count.csv	287f7c5997e3cc28d082d1cbe23fa871
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome4/rle.csv	27896f08becd532d95d11896819b2c08
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome3/count.csv	56f8f2e78a3fded4b0964f481353b6ac
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome3/rle.csv	3c1a9aff0790d821ca62c1f9aadea725
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome1/count.csv	3d9aa94a18fba567162cd4a9e0c4e91d
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome1/rle.csv	d141c5ddbf3dd740d6bc1b83aa9d0131
-results/healr/stats/NAT_X_SYN_042/A.arenosa/total_A.arenosa.csv	499b05aa25178fca80eb027b57e92f71
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome8/count.csv	2049f308c874e565cdff235fea6fef1c
-results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome8/rle.csv	08d18fbebbca95bfc11ab2a317dae948
-results/healr/stats/NAT_X_SYN_044/A.thaliana/total_A.thaliana.csv	072ba04e1d3ea0e12200dac7c4fe8082
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome5/count.csv	6fa9e1e3ac649d4741970cb09d09b5c3
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome5/rle.csv	81cb28bedd88e62ccdf829e605036151
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome2/count.csv	c5df40ddd663bd9c0177c192485cb73b
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome2/rle.csv	076091095d9c4be33be5ce2569dbdedf
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome4/count.csv	ec8f9603d06ab086250e4555ff366def
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome4/rle.csv	ad2a12e5f607527c375683ad58f22d82
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome3/count.csv	9737a89f00eee43ab1c4d8141cb71aa8
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome3/rle.csv	0edf6ecd997b69ffaa47cbc69eef368f
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome1/count.csv	f1eab8f7ed69651a5cc013df7d85bb91
-results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome1/rle.csv	a1c5acdd5bd7c16aa8c7d06b33510252
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome5/count.csv	f5602573f5c29ec85d23957f35e63cdb
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome5/rle.csv	60492c91b7cae704cc26fdba7929342a
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome6/count.csv	9e33c974251c5d60bd8b44a3551aaef7
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome6/rle.csv	c1a13099ba474ca28bf92acc75d77cd8
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome2/count.csv	6298205ac5ce3f248e1cb5d42ff1fce6
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome2/rle.csv	a5622af5f20a09a50409ae8b6004b243
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome7/count.csv	8a2150b7082320555343be4518f11e6b
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome7/rle.csv	421ab3352104728136f790937414d150
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome4/count.csv	287f7c5997e3cc28d082d1cbe23fa871
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome4/rle.csv	27896f08becd532d95d11896819b2c08
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome3/count.csv	b15567b34c9de4ac7b371e0417c7862e
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome3/rle.csv	5018478d15beecd027344043b831250e
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome1/count.csv	4a8dae061d12ef574cf9b332eca7d980
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome1/rle.csv	5dec81c107862ce054e37337e42cb906
-results/healr/stats/NAT_X_SYN_044/A.arenosa/total_A.arenosa.csv	2c836a034574a186ecdd89897b47fafc
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome8/count.csv	b367ff85ef117f9c093d3412aafa8bce
-results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome8/rle.csv	a749783c7e1de07dbb1a803c09751b2d
+results/healr/stats/NAT_X_SYN_004/A.thaliana/total_A.thaliana.csv	0215fb95af787a887c3eb1fb3d93522a
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome5/count.csv	7d4700053a11cb3f26553c6036ec3c61
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome5/rle.csv	613b92f07e78d6063b860e92a76795bb
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome2/count.csv	dd094218ba4939a4bd93657c465513cf
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome2/rle.csv	3c14ff93c90e15824f489f4ba70fde22
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome4/count.csv	9a44dd66729d664dcd8bb2a865330d8d
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome4/rle.csv	c8935b78dd4f65b63e8575218265b8c9
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome3/count.csv	15021bdc68bce6db5db84708c4f8a028
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome3/rle.csv	d3e352f21dcc5da96fb924c886f0ac56
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome1/count.csv	e4176266b1f4bba05bbe628f124cce6c
+results/healr/stats/NAT_X_SYN_004/A.thaliana/chromosome1/rle.csv	e6a6d0a0247ca28da80a0d1cc537fd3f
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome5/count.csv	f676ca23cc790efac4eb2e6886197cac
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome5/rle.csv	6ae03d202580256e96782563256b5532
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome6/count.csv	8e218dbb7ce3a5100211ce1b124c624e
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome6/rle.csv	aa636446a65bce4cbdb0fb8a7259013b
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome2/count.csv	0e53cca395e7a97b7a127620b715bf5a
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome2/rle.csv	275e01ba243e1b36304fb3391c1473c2
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome7/count.csv	7d70d27f973bfabb66ea6208dd001b38
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome7/rle.csv	7b354bfeabb1c429be85685807d31f72
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome4/count.csv	ae89a130569a8f5495735df1ce06a054
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome4/rle.csv	9863f8d5d7e8609fecb2a9878079e32c
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome3/count.csv	8c6dbfd3a244de53c3f7b7ab9cd1cb91
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome3/rle.csv	f30fa479fba9fe4251c11e546fb814c2
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome1/count.csv	a29a2722611f4472dde7034a29454adf
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome1/rle.csv	d2646aaa30cd3dabb64d6ae8a02ec3b9
+results/healr/stats/NAT_X_SYN_004/A.arenosa/total_A.arenosa.csv	2c4e04a99e0d7a3f3a9bf28985fda237
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome8/count.csv	f420e3d17b8a1d68cee8cfb657a6bf6c
+results/healr/stats/NAT_X_SYN_004/A.arenosa/chromosome8/rle.csv	66c432ba4e64523e159a6dc1bc8a2dc8
+results/healr/stats/NAT_X_SYN_054/A.thaliana/total_A.thaliana.csv	e196bd06f347b7774c81226032ebee3d
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome5/count.csv	0f5be46e193d29e525db1430259d3c1c
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome5/rle.csv	1c748e8e88cf5fe07e0a3db88442501f
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome2/count.csv	dd094218ba4939a4bd93657c465513cf
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome2/rle.csv	3c14ff93c90e15824f489f4ba70fde22
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome4/count.csv	3ca8997fc0d1d0d44c1de5fb2c612289
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome4/rle.csv	e8e2a69c942beb6a20bfc4c92a16ee6d
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome3/count.csv	c46f0ab8f5ef2b839b52bd07a681041d
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome3/rle.csv	b8e2ebc0561f6a5df9fad049a068cd15
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome1/count.csv	081c85be4b3f4ea3df3b64b79dab556d
+results/healr/stats/NAT_X_SYN_054/A.thaliana/chromosome1/rle.csv	39b4f7124c6b866c1b5980b572f670b0
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome5/count.csv	5d27b592271ee9c8e8891a674b0e70f1
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome5/rle.csv	f94bd4b41e185be2c7c77a1df0b731dc
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome6/count.csv	ec39a1b35af7767bd8d2e86c70bd9ade
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome6/rle.csv	cd9681597d0206672988e1ae57243f7f
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome2/count.csv	4a7c6e536930408cfae2077105db24c1
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome2/rle.csv	ccf5ebfaeaad990fd3874fa2b9168aab
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome7/count.csv	d9cc55422a3848b9de44c7cd4b6031b3
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome7/rle.csv	518458afa1aa69c03e7528472f7c7da9
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome4/count.csv	ae89a130569a8f5495735df1ce06a054
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome4/rle.csv	9863f8d5d7e8609fecb2a9878079e32c
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome3/count.csv	a0b8ec4e4a9e4c75b7f53338f19add4f
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome3/rle.csv	ea15b2fc1eaf04e36304913b7df4ee86
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome1/count.csv	ccb1d7460f5ae49ca9c7a42fd4d2f644
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome1/rle.csv	dcfce92326d451aeaa290ec0b47d032e
+results/healr/stats/NAT_X_SYN_054/A.arenosa/total_A.arenosa.csv	a44f892fb3a67dc9e022e4047f0c7f89
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome8/count.csv	622c509d06d3d9753b1197600ee336b5
+results/healr/stats/NAT_X_SYN_054/A.arenosa/chromosome8/rle.csv	4567ccdd3028cf888b75420264fe9c89
+results/healr/stats/NAT_X_SYN_051/A.thaliana/total_A.thaliana.csv	a2398a036df1c1dc7f33c7d0384d7dbe
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome5/count.csv	f374d7dc8f8272fd4caa55e1bc3a1133
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome5/rle.csv	fa97fe074a506504e52625bcfc38c323
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome2/count.csv	212be8a65e28d1cd60ba8aa7a6efed68
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome2/rle.csv	7ecb8fd30720546156e0ad22541cdc8d
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome4/count.csv	239dc2315f860223fff5af0a1e42fece
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome4/rle.csv	c00641ad44795e729f11e06caa14697e
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome3/count.csv	15021bdc68bce6db5db84708c4f8a028
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome3/rle.csv	d3e352f21dcc5da96fb924c886f0ac56
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome1/count.csv	e4176266b1f4bba05bbe628f124cce6c
+results/healr/stats/NAT_X_SYN_051/A.thaliana/chromosome1/rle.csv	e6a6d0a0247ca28da80a0d1cc537fd3f
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome5/count.csv	f676ca23cc790efac4eb2e6886197cac
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome5/rle.csv	6ae03d202580256e96782563256b5532
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome6/count.csv	64fd897bdd1e5c2a91f5a8396e166f02
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome6/rle.csv	a524d9374a31c9000d689c74a70bba2b
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome2/count.csv	0e53cca395e7a97b7a127620b715bf5a
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome2/rle.csv	275e01ba243e1b36304fb3391c1473c2
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome7/count.csv	b6706e74572af94a61f27e1670ddd526
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome7/rle.csv	9b9b5aacd89d03f672537c83d8daf9f0
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome4/count.csv	ae89a130569a8f5495735df1ce06a054
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome4/rle.csv	9863f8d5d7e8609fecb2a9878079e32c
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome3/count.csv	1693cff1d24ac8b93dd2baf73b916574
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome3/rle.csv	da92313fb96a03594b75b9a2d5c95041
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome1/count.csv	a29a2722611f4472dde7034a29454adf
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome1/rle.csv	d2646aaa30cd3dabb64d6ae8a02ec3b9
+results/healr/stats/NAT_X_SYN_051/A.arenosa/total_A.arenosa.csv	b7a7625336bdab5dbe8b1078d0c24d2c
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome8/count.csv	c1c14a8080b4290cadfa5ce84aecc9f9
+results/healr/stats/NAT_X_SYN_051/A.arenosa/chromosome8/rle.csv	4693e19706fb76ea66c40750fa763760
+results/healr/stats/NAT_X_SYN_042/A.thaliana/total_A.thaliana.csv	161ff1745cdeaecfe92850fc9b1df743
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome5/count.csv	e6f0416e9b7b1e59dcccc078ff194b83
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome5/rle.csv	a894b072c4aa5d672e90a5f489e95d8e
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome2/count.csv	dd094218ba4939a4bd93657c465513cf
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome2/rle.csv	3c14ff93c90e15824f489f4ba70fde22
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome4/count.csv	9a44dd66729d664dcd8bb2a865330d8d
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome4/rle.csv	c8935b78dd4f65b63e8575218265b8c9
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome3/count.csv	15021bdc68bce6db5db84708c4f8a028
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome3/rle.csv	d3e352f21dcc5da96fb924c886f0ac56
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome1/count.csv	79ae3fd28aeafed934ec8f4a3effbb29
+results/healr/stats/NAT_X_SYN_042/A.thaliana/chromosome1/rle.csv	6b0600e77ea5658a9db758e61d92f585
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome5/count.csv	f676ca23cc790efac4eb2e6886197cac
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome5/rle.csv	6ae03d202580256e96782563256b5532
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome6/count.csv	8e218dbb7ce3a5100211ce1b124c624e
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome6/rle.csv	aa636446a65bce4cbdb0fb8a7259013b
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome2/count.csv	2417d9eac148e207a737cb75897f8756
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome2/rle.csv	c998832e21f356ffc50d3f0d94509155
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome7/count.csv	2f654203582c74472066df94651d42fa
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome7/rle.csv	839cf46f22612562803d67906167b4b9
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome4/count.csv	ae89a130569a8f5495735df1ce06a054
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome4/rle.csv	9863f8d5d7e8609fecb2a9878079e32c
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome3/count.csv	cc7035529f997c2a074c8ef0a8941b91
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome3/rle.csv	9d315e0b485b1f2ae24187aa7d51f80f
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome1/count.csv	479554001ad0eb81764e48fe10104dd6
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome1/rle.csv	c549c93694faa055063ea112e8d3c4b1
+results/healr/stats/NAT_X_SYN_042/A.arenosa/total_A.arenosa.csv	7cf433c01c082b6f92e6c7874f44f754
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome8/count.csv	c1c14a8080b4290cadfa5ce84aecc9f9
+results/healr/stats/NAT_X_SYN_042/A.arenosa/chromosome8/rle.csv	4693e19706fb76ea66c40750fa763760
+results/healr/stats/NAT_X_SYN_044/A.thaliana/total_A.thaliana.csv	d853277def133c1921a7ed2c07119f4b
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome5/count.csv	424ab1ccf35c5ae44e3322902ec41668
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome5/rle.csv	3859c33df2e444f93fcbb55cd4a02199
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome2/count.csv	dd094218ba4939a4bd93657c465513cf
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome2/rle.csv	3c14ff93c90e15824f489f4ba70fde22
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome4/count.csv	9a44dd66729d664dcd8bb2a865330d8d
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome4/rle.csv	c8935b78dd4f65b63e8575218265b8c9
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome3/count.csv	c46f0ab8f5ef2b839b52bd07a681041d
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome3/rle.csv	b8e2ebc0561f6a5df9fad049a068cd15
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome1/count.csv	fb24ea13f823f711420b66313917ad15
+results/healr/stats/NAT_X_SYN_044/A.thaliana/chromosome1/rle.csv	36ddde68a1a88cdf9c3f13d87230d916
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome5/count.csv	5d27b592271ee9c8e8891a674b0e70f1
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome5/rle.csv	f94bd4b41e185be2c7c77a1df0b731dc
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome6/count.csv	1ac535d40784ad8ebe0e5fccad313d27
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome6/rle.csv	7c71c8ecfbf61679699b677a802adad4
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome2/count.csv	4a7c6e536930408cfae2077105db24c1
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome2/rle.csv	ccf5ebfaeaad990fd3874fa2b9168aab
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome7/count.csv	7d70d27f973bfabb66ea6208dd001b38
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome7/rle.csv	7b354bfeabb1c429be85685807d31f72
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome4/count.csv	ae89a130569a8f5495735df1ce06a054
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome4/rle.csv	9863f8d5d7e8609fecb2a9878079e32c
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome3/count.csv	63c9f91ea8ff84cd0d23b999dd93f33c
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome3/rle.csv	ee68e4ed265bdf0a7bbf487e1e51847e
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome1/count.csv	42be46befdd0db4bab5724b3aabc0607
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome1/rle.csv	ace21100d5682bf134a381d8b63693cd
+results/healr/stats/NAT_X_SYN_044/A.arenosa/total_A.arenosa.csv	b334742358b0f1478b6c12cbdd52e514
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome8/count.csv	e54a4f49f7078fc68e8f764448fe660b
+results/healr/stats/NAT_X_SYN_044/A.arenosa/chromosome8/rle.csv	70f31ec96602118966dd2a5ec6b0297d
 
 results/MultiQC/multiqc_report.html	c332bddc8cd1892b93c60121788722f1
 results/eagle_rc/NAT_X_SYN_004/NAT_X_SYN_004_classified_A.thaliana.ref.bam	d2096593d2d86952c6cf8b3d8cecf63b
@@ -335,22 +335,22 @@ results/genespace/run_dir/results/syntenicRegion_coordinates.csv	bdd0b01259d1424
 ***************
 
 
-Run time (last snakemake call, until this report): 0:11:17
+Run time (last snakemake call, until this report): 0:03:51
 
 Per rule: number of jobs, wall time (total and longest job), CPU time (total) and peak memory.
 rule                                           jobs   wall_total     wall_max    cpu_total    peak_mem_MB
 bwa_mem2                                         10      0:24:10      0:03:18     15:34:26          16221
 bwa_mem2_index                                    2      0:01:21      0:00:44      0:00:51           2887
 change_classified_bam_filenames                   5      0:00:00      0:00:00      0:00:04             69
-compute_mappability                               2      0:09:01      0:05:02      0:07:57            932
-count_gc                                          2      0:00:05      0:00:03      0:00:03             56
-define_bins                                       2      0:00:05      0:00:02      0:00:02             56
+compute_mappability                               2      0:03:41      0:02:02      0:02:41            864
+count_gc                                          2      0:00:04      0:00:02      0:00:03             41
+define_bins                                       2      0:00:03      0:00:02      0:00:01             25
 download_MCScanX                                  1      0:00:08      0:00:08      0:00:03            185
 fastp_pe                                          5      0:02:28      0:00:35      0:19:02           1311
-healr_analysis                                    1      0:06:10      0:06:10      0:08:18           9345
+healr_analysis                                    1      0:01:45      0:01:45      0:05:07            817
 install_MCScanX                                   1      0:00:25      0:00:25      0:00:16            145
 install_eagle                                     1      0:01:53      0:01:53      0:00:08            116
-make_healr_polyploid_input_dir                    5      0:00:00      0:00:00      0:00:05             76
+make_healr_polyploid_input_dir                    5      0:00:00      0:00:00      0:00:03             69
 make_read_classification_script                   5      0:00:00      0:00:00      0:00:03             75
 multiqc_dir                                       1      0:00:03      0:00:03      0:00:02            187
 parse_genespace_input                             1      0:08:39      0:08:39      0:10:03           5749
