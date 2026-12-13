@@ -1,0 +1,115 @@
+rule	level	data_type	coverage	n	runtime_median_s	runtime_max_s	cpu_median_s	cpu_max_s	rss_median_mb	rss_max_mb
+bismark_genome_preparation_fa	run	WGBS		138	109.6894	346.3324	1321.27	3025.57	1462.38	1766.78
+bwa_mem2_index	run	DNA		138	62.56505	88.0383	48.39	78.32	4332.625	5187.81
+compute_mappability	run	DNA		138	171.19875	285.4901	131.33	227.72	1284.695	1321.46
+compute_mappability	run	WGBS		138	170.3488	198.9199	131.755	161.43	1286.35	1321.4
+count_gc	run	DNA		138	2.9663	3.3762	2.17	2.82	7.46	52.97
+count_gc	run	WGBS		138	3.0141	5.1415	2.26	2.77	7.43	51.71
+define_bins	run	DNA		138	0.9315	1.9137	0.34	0.87	22.45	55.55
+define_bins	run	WGBS		138	0.94925	1.3949	0.32	0.6	19.43	50.31
+download_MCScanX	run	DNA		69	8.1253	14.7347	3.31	5.56	151.44	185.04
+download_MCScanX	run	WGBS		69	8.1066	10.5514	3.59	6.15	154.2	186.42
+healr_analysis	run	DNA		69	114.4193	678.1974	295.2	2138.6	8454.67	27366.11
+healr_analysis	run	WGBS		69	95.4882	691.1272	236.85	2071.22	9502.6	26199.59
+install_MCScanX	run	DNA		69	24.1827	38.3984	7.67	15.13	129.6	152.64
+install_MCScanX	run	WGBS		69	25.5951	36.2779	6.28	13.86	128.32	140.59
+install_eagle	run	DNA		69	113.0137	130.4102	7.24	14.47	121.44	157.51
+install_eagle	run	WGBS		69	116.5148	132.9548	6.74	12.94	112.55	164.29
+multiqc_dir	run	DNA		69	30.874	79.7157	2.02	5.48	178.06	207.05
+multiqc_dir	run	WGBS		69	34.7556	59.9696	1.81	6.58	137.27	207.21
+parse_genespace_input	run	DNA		69	306.9895	348.9891	200.19	311.36	3595.44	3629.74
+parse_genespace_input	run	WGBS		69	314.8211	360.2367	220.31	342.08	3598.58	3629.65
+rename_assemblies	run	DNA		138	0.60755	2.2858	0.23	0.62	5.88	5.99
+rename_assemblies	run	WGBS		138	0.59255	1.2492	0.16	0.63	5.91	5.98
+run_genespace	run	DNA		69	372.3946	463.364	708.88	875.39	3633.99	14504.42
+run_genespace	run	WGBS		69	382.042	461.9958	717.47	992.39	3657.17	14495.27
+bismark_alignment	sample	WGBS	2	324	112.24785	153.5828	1067.035	1513.69	4434.39	4625.41
+bismark_alignment	sample	WGBS	5	324	276.9355	377.2113	2933.775	4033.37	4552.705	4750.18
+bismark_alignment	sample	WGBS	10	828	1066.00755	1985.2169	6134.545	10118.75	2194.695	4821.67
+bismark_alignment	sample	WGBS	20	324	1102.98025	1576.1506	12340.51	17444.69	4707.035	4830.1
+bismark_alignment	sample	WGBS	40	12	2746.09155	2877.1623	30923.835	33199.42	4744.775	4789.44
+bwa_mem2	sample	DNA	2	324	35.0616	56.619	388.105	651.73	9615.645	10435.27
+bwa_mem2	sample	DNA	5	324	73.94265	104.9289	1351.39	2350.24	11379.81	12094.63
+bwa_mem2	sample	DNA	10	828	228.1272	866.1653	4031.84	6826.83	7386.975	13182.95
+bwa_mem2	sample	DNA	20	324	279.04815	593.3731	7969.67	17805.41	13112.345	14888.79
+bwa_mem2	sample	DNA	40	12	569.79985	579.6135	17397.75	17516.99	14339.52	14484.81
+change_classified_bam_filenames	sample	DNA	2	162	0.0908	0.374	0.76	0.98	69.09	69.62
+change_classified_bam_filenames	sample	DNA	5	162	0.08965	0.2053	0.81	1.31	69.075	69.63
+change_classified_bam_filenames	sample	DNA	10	414	0.0799	0.4853	0.75	1.34	69.07	75.66
+change_classified_bam_filenames	sample	DNA	20	162	0.0944	0.461	0.81	6.03	69.07	75.95
+change_classified_bam_filenames	sample	DNA	40	6	0.0955	0.1131	1.17	1.27	69.14	76.13
+change_classified_bam_filenames	sample	WGBS	2	162	0.09815	0.1946	0.83	0.99	69.06	69.59
+change_classified_bam_filenames	sample	WGBS	5	162	0.0996	0.3613	0.83	0.96	69.065	69.57
+change_classified_bam_filenames	sample	WGBS	10	414	0.08465	1.9435	0.79	1.27	69.03	77.54
+change_classified_bam_filenames	sample	WGBS	20	162	0.10205	1.3751	0.83	1.37	69.05	77.32
+change_classified_bam_filenames	sample	WGBS	40	6	0.10355	0.5577	0.85	1.28	69.14	74.06
+fastp_pe	sample	DNA	2	162	5.4926	9.9671	30.775	53.58	1219.295	1228.61
+fastp_pe	sample	DNA	5	162	11.5776	24.4057	77.47	132.42	1230.425	1250.48
+fastp_pe	sample	DNA	10	414	22.4705	59.8209	116.845	242.75	1238.525	1244.94
+fastp_pe	sample	DNA	20	162	42.37255	72.8358	128.94	387.96	1241.655	1301.68
+fastp_pe	sample	DNA	40	6	102.3345	103.7222	542.02	546	1259.395	1259.57
+fastp_pe	sample	WGBS	2	162	5.6023	8.8906	32.61	46.85	1218.055	1226.25
+fastp_pe	sample	WGBS	5	162	12.2196	21.6583	82.6	121.44	1227.27	1244.64
+fastp_pe	sample	WGBS	10	414	23.5312	64.741	116.775	227.25	1231.935	1237.58
+fastp_pe	sample	WGBS	20	162	45.21345	62.5328	126.535	379.12	1233.98	1296.59
+fastp_pe	sample	WGBS	40	6	106.36965	108.0715	556.325	759.52	1261.24	1261.46
+make_healr_polyploid_input_dir	sample	DNA	2	162	0.0566	0.1265	1.24	1.66	69.11	69.65
+make_healr_polyploid_input_dir	sample	DNA	5	162	0.05915	0.1723	1.26	1.64	69.12	69.64
+make_healr_polyploid_input_dir	sample	DNA	10	414	0.0525	0.1928	0.84	1.64	69.1	69.65
+make_healr_polyploid_input_dir	sample	DNA	20	162	0.0581	0.1423	1.24	1.66	69.12	69.68
+make_healr_polyploid_input_dir	sample	DNA	40	6	0.0555	0.0614	1.24	1.31	69.155	69.24
+make_healr_polyploid_input_dir	sample	WGBS	2	162	0.05945	0.1104	1.235	2.07	69.09	69.66
+make_healr_polyploid_input_dir	sample	WGBS	5	162	0.05885	0.1696	1.275	2.08	69.08	69.65
+make_healr_polyploid_input_dir	sample	WGBS	10	414	0.0438	0.199	0.84	2.05	69.04	69.59
+make_healr_polyploid_input_dir	sample	WGBS	20	162	0.05665	0.143	1.25	2.03	69.08	69.62
+make_healr_polyploid_input_dir	sample	WGBS	40	6	0.05815	0.0658	1.8	1.85	69.125	69.22
+make_read_classification_script	sample	DNA	2	162	0.04915	0.1714	0.85	1.07	69.09	69.61
+make_read_classification_script	sample	DNA	5	162	0.0522	0.1552	0.805	1.3	69.09	69.62
+make_read_classification_script	sample	DNA	10	414	0.05035	0.2176	0.76	6.04	69.08	76.28
+make_read_classification_script	sample	DNA	20	162	0.05405	0.1729	0.78	1.29	69.09	76.16
+make_read_classification_script	sample	DNA	40	6	0.0627	0.0661	0.995	1.29	69.145	76.74
+make_read_classification_script	sample	WGBS	2	162	0.05865	0.1813	0.92	1.14	69.07	69.59
+make_read_classification_script	sample	WGBS	5	162	0.05895	0.1475	0.95	1.73	69.07	69.6
+make_read_classification_script	sample	WGBS	10	414	0.05285	0.1736	0.845	1.75	69.04	69.64
+make_read_classification_script	sample	WGBS	20	162	0.05805	0.184	0.84	1.75	69.065	69.59
+make_read_classification_script	sample	WGBS	40	6	0.0558	0.0631	0.81	1.15	69.155	69.22
+qualimap	sample	DNA	2	162	29.1883	45.0479	81.235	111.44	937.74	1188.74
+qualimap	sample	DNA	5	162	36.88715	46.4152	131.62	156.37	1152.77	1362.32
+qualimap	sample	DNA	10	414	62.5542	107.8153	227	568.23	1224.325	1501.92
+qualimap	sample	DNA	20	162	100.76555	126.3596	702.185	1060.22	1476.665	1531.55
+qualimap	sample	DNA	40	6	219.8996	223.1306	2175.48	2204.29	1511.975	1517.38
+qualimap	sample	WGBS	2	162	31.2324	47.3212	74.685	143.85	889.285	1108.71
+qualimap	sample	WGBS	5	162	39.1913	58.2711	112.35	344.12	1072.84	1344.36
+qualimap	sample	WGBS	10	414	67.5794	103.3144	257.355	645.85	1127.895	1480.21
+qualimap	sample	WGBS	20	162	97.4867	183.1281	602.445	1479.78	1402.775	1520.57
+qualimap	sample	WGBS	40	6	244.77865	249.5164	2162.01	2194.44	1506.87	1515.09
+read_classification	sample	DNA	2	162	300.6336	379.969	288.845	359.76	1398.29	1416.15
+read_classification	sample	DNA	5	162	727.4723	912.0075	707.05	889.03	3246.31	3378.48
+read_classification	sample	DNA	10	414	1513.82365	2032.6625	1489.86	2002.44	6266.06	6501.11
+read_classification	sample	DNA	20	162	2947.4648	3647.0244	2924.92	3638.2	12740.085	12800.06
+read_classification	sample	DNA	40	6	7269.9894	7370.752	7245.665	7350.5	25301.99	25317.55
+read_classification	sample	WGBS	2	162	171.1872	285.3793	146.87	265.81	1101.26	1207.15
+read_classification	sample	WGBS	5	162	428.02655	734.4216	415.395	707.99	2408.26	2648.61
+read_classification	sample	WGBS	10	414	864.2941	1477.6587	840.28	1461.25	4668.67	5150.76
+read_classification	sample	WGBS	20	162	1782.40235	2998.0155	1762.57	2970.61	9087.76	10091.86
+read_classification	sample	WGBS	40	6	5759.54955	5799.8175	5724.73	5757.48	19959.49	19960.44
+restore_chromosome_names_classified_bams	sample	DNA	2	162	5.27935	10.4792	0.4	1.57	10.8	51.92
+restore_chromosome_names_classified_bams	sample	DNA	5	162	7.15525	23.7056	1.41	5.23	10.8	51.49
+restore_chromosome_names_classified_bams	sample	DNA	10	414	11.52225	32.6245	3.445	6.04	10.8	51.93
+restore_chromosome_names_classified_bams	sample	DNA	20	162	18.60085	47.7632	6.36	8.71	10.81	51.94
+restore_chromosome_names_classified_bams	sample	DNA	40	6	33.33015	35.519	8.755	9.14	10.79	48.64
+restore_chromosome_names_classified_bams	sample	WGBS	2	162	3.43325	9.8287	0.175	0.88	10.78	51.93
+restore_chromosome_names_classified_bams	sample	WGBS	5	162	5.67155	13.18	0.615	2.43	10.79	54.28
+restore_chromosome_names_classified_bams	sample	WGBS	10	414	8.53645	31.8592	2.005	12.83	10.8	51.84
+restore_chromosome_names_classified_bams	sample	WGBS	20	162	11.5466	55.0048	3.485	7.71	10.81	51.73
+restore_chromosome_names_classified_bams	sample	WGBS	40	6	29.3804	101.7556	9.25	22.53	10.775	10.79
+sort_ref_bams	sample	DNA	2	162	4.4316	8.0487	28.13	41.35	548.72	570.52
+sort_ref_bams	sample	DNA	5	162	9.90515	16.9202	73.905	96.62	1184.705	1236.4
+sort_ref_bams	sample	DNA	10	414	21.58195	44.0846	92.265	166.7	2336.44	2982.35
+sort_ref_bams	sample	DNA	20	162	39.37375	73.5549	130.81	328.56	4315.975	4581.18
+sort_ref_bams	sample	DNA	40	6	82.8545	97.6944	276.3	500.3	8592.865	8712.08
+sort_ref_bams	sample	WGBS	2	162	5.90835	14.3742	34.565	65.7	700.495	801.77
+sort_ref_bams	sample	WGBS	5	162	13.2694	22.983	83.125	156.28	1567.015	1840.65
+sort_ref_bams	sample	WGBS	10	414	27.70035	44.3319	93.915	170.41	2986.315	3740.09
+sort_ref_bams	sample	WGBS	20	162	51.40415	88.7476	194.3	403.79	5894.075	6871.63
+sort_ref_bams	sample	WGBS	40	6	143.3485	155.9618	784.98	897.75	12726.3	12887.54
