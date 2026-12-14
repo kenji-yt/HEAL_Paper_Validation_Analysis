@@ -9,9 +9,20 @@ the simulation study, the analyses of real data, and the figures.
 Each HEAL run used here has its reproducibility report in `reproducibility_reports/`, which records the software
 versions and settings of that run.
 
+## Interactive results page
+
+**https://kenji-yt.github.io/HEAL_Paper_Validation_Analysis/interactive_page/**
+
+The simulation study covers many combinations of subgenome divergence, reference divergence, coverage, bin size,
+data type, filtering, reference contiguity and number of subgenomes. The interactive page shows HEAL's performance for every one of them:
+choose the conditions closest to your system to see the accuracy, recall and false exchange rate (wrong calls on
+2:2 genes) to expect.
+The page is a single self-contained file, `interactive_page/index.html`.
+
 ## Layout
 
 ```
+interactive_page/          interactive page of all simulation results (index.html) and the script that builds it
 config.sh                  paths used by all scripts: edit before running
 environment/               conda environments used for the simulations
 simulations/
@@ -21,7 +32,6 @@ simulations/
   04_evaluation/           healr settings grid, scoring against the simulated truth, manual curation
   05_three_subgenomes/     allohexaploid simulation and its evaluation
   figures/                 Figure 2, Supplementary Figures 9, 11, 14-16
-  interactive_page/        page for browsing all simulation results
 real_data/
   A.kamchatica/            downloads, HEAL runs, divergence of the references, comparisons, figures,
                            Supplementary Note 4 example dataset (example_dataset/)
@@ -83,6 +93,13 @@ Random seeds: every random step uses a fixed seed, so the simulated data and the
 exactly: AliSim (`-seed`, 1000 + task), karyotypes (`--seed 1`), methylomes (`--seed 1`), Mason (per sample and
 chromosome), coverage subsampling (`seqtk sample -s`), reference fragmentation (`--seed` 1-6), and DNAcopy's
 segmentation in healr (`get_cn(seed = 1)`, the default).
+
+**Interactive page:** `interactive_page/build/build_site.R` reads the evaluation tables listed in
+`interactive_page/build/sources.tsv` (paths relative to `SIM_DIR`) and writes `index.html` and `results.tsv` with
+the data inlined. From `SIM_DIR`:
+```bash
+Rscript <repository>/interactive_page/build/build_site.R <repository>/interactive_page/build/sources.tsv <repository>/interactive_page
+```
 
 **Without rerunning the simulations:** `data/simulations/eval/` holds the evaluation tables of all simulated runs
 (the healr results per run and setting, the misclassification counts, the benchmark tables and `settings.tsv`).
